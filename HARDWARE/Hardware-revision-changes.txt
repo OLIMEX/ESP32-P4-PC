@@ -9,5 +9,21 @@ Hardware revision C
 ===
 
 1. U5 changed from TPS62A02ADRLR(SOT-563-6) to TLV62569PDDCR(SOT23-6);
+
 2. L4 changed from 1.0uH/4.2A/DCR=35mR/20%/2.00x1.60x1.00mm/L2016(PIM201610-1R0MTS00) to 2.2uH/2.1A/PIM201610-2R2MTS00;
+
 3. C27 and C28 changed from 150pF/50V/2%/NP0/C0402 to NA(150pF/50V/2%/NP0/C0402).
+
+===
+Hardware revision D
+===
+
+1. Fixed SD card detection. Connected R12 to "SD1_VDD", which has 3.3V level, when the SD card is powered. This fixed the levels of GPIO3\SD_DET to proper 0/3.3V.
+   
+2. Added empty NA pad for 1MΩ resistor at the USB_DP pin. This is only for future compatbility, hence it is NA.
+
+3. Added two 499 kΩ resistors and one 22 pF capacitor to the DCDC circuit:
+
+- R46, 10.5k/1%/R0402 changed to 499k/1%/R0402;
+- R47, 10.5k/1%/R0402 changed to 499k/1%/R0402;
+- C62, NA(22pF/50V/5%/C0G/C0402) changed to 22pF/50V/5%/C0G/C0402.
