@@ -102,6 +102,10 @@ For a browser-based install, open the [BMDS Web Serial installer](https://jthwho
 
 ## 5. Boot and install apps
 
+[![The BMDS Welcome window on first boot](pic/bmds-welcome.jpg)](pic/bmds-welcome.jpg)
+
+See the [cabled hardware setup](pic/hardware-setup.jpg) for the board connections.
+
 Connect a 720p-capable HDMI monitor, USB keyboard and mouse, and a FAT32 or exFAT microSD card. Select the board's HDMI input. For online installation, connect Ethernet to a LAN with DHCP and click **Install the standard set** in the Welcome window.
 
 You can also run the following from the BMDS desktop Terminal or a Windows serial terminal on the same COM port at **115200 baud, 8N1, no flow control**.

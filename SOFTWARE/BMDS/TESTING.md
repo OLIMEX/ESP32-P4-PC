@@ -23,3 +23,7 @@ date
 ```
 
 BMDS 0.4.0 documents audio playback in Media Player. The kit includes a WAV for playback testing.
+
+## Photos from the test board
+
+The [BMDS desktop](pic/bmds-desktop.jpg) and [General Settings](pic/bmds-settings.jpg) show the graphical environment and the installed build. The [Doom photo](pic/doom-hdmi.jpg) shows Freedoom running over HDMI.
