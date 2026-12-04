@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "name": "BMDS",
+  "version": "0.4.0+7b0b1cd4",
+  "variant": "p4r1",
+  "chip": "ESP32-P4",
+  "chipRevision": {
+    "min": 1,
+    "max": 199
+  },
+  "flashSize": "16MB",
+  "flashMode": "dio",
+  "flashFreq": "80m",
+  "images": [
+    {
+      "name": "bootloader",
+      "file": "bootloader.bin",
+      "offset": 8192,
+      "size": 23904,
+      "sha256": "4a4c9aadc48368f41fbb1a814a1c6611b0f9f3efe9028c94e0591876d14bd5db"
+    },
+    {
+      "name": "partition-table",
+      "file": "partition-table.bin",
+      "offset": 32768,
+      "size": 3072,
+      "sha256": "7fadc75c3de8b4f1ba33bd32effcd6800c0bf6e24adba7a008d511ad38bf1400"
+    },
+    {
+      "name": "app",
+      "file": "bmds.bin",
+      "offset": 65536,
+      "size": 3380752,
+      "sha256": "1189b06032d79d1c9dca4f948236a4f89b7ca85727c33871758f44095364f40e"
+    },
+    {
+      "name": "ota_1",
+      "file": "backup/bmds_recovery.bin",
+      "offset": 4259840,
+      "size": 1240608,
+      "sha256": "a077d5035b71c071d6aada4c085f83e753b4af722f626d8a326bed3443813ccf"
+    },
+    {
+      "name": "otadata",
+      "file": "ota_data_initial.bin",
+      "offset": 5701632,
+      "size": 8192,
+      "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+    },
+    {
+      "name": "rom",
+      "file": "rom.bin",
+      "offset": 6291456,
+      "size": 4988419,
+      "sha256": "c32be84b548eb8b579784acf1c4b1d5b6555c2d470433041289a941377b95988"
+    }
+  ]
+}
