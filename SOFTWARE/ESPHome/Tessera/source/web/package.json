@@ -1,0 +1,67 @@
+{
+  "name": "esp-screens-editor",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "version": "0.0.0",
+  "type": "module",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": ">=22.13.0",
+      "onFail": "error"
+    }
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run check && rm -rf ../screen_manager/app/static/assets && vite build",
+    "check": "npm run lint && vue-tsc --noEmit && vue-tsc --noEmit -p tsconfig.tests.json",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:shuffle": "vitest run --sequence.shuffle",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.1",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/legacy-modes": "^6.5.5",
+    "@codemirror/lint": "^6.9.7",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.43.15",
+    "@lezer/highlight": "^1.2.5",
+    "@vue/devtools-api": "^8.2.1",
+    "@vueuse/core": "^14.4.0",
+    "esptool-js": "^0.7.0",
+    "floating-vue": "^5.4.0",
+    "markdown-it": "^14.3.2",
+    "pinia": "^4.0.3",
+    "reka-ui": "^2.10.5",
+    "vue": "^3.5.18",
+    "vue-i18n": "^11.4.12",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@intlify/unplugin-vue-i18n": "^11.2.5",
+    "@pinia/testing": "^2.0.1",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^22.20.5",
+    "@types/w3c-web-serial": "^1.0.8",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "@vue/test-utils": "^2.5.1",
+    "eslint": "^10.13.0",
+    "eslint-plugin-vue": "^10.11.1",
+    "fflate": "^0.8.3",
+    "globals": "^17.13.0",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.71.2",
+    "vite": "^7.1.5",
+    "vitest": "^3.2.7",
+    "vue-tsc": "^3.0.6"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,49 @@
+# Media player. Home Assistant: homeassistant/components/media_player.
+# Home Assistant's own facts for it (flags, actions) come from its source: catalogue/_ha.json (tools/read_ha_source.py).
+# docs/CATALOGUE.md says what every key means.
+domain: media_player
+shelf: wide                 # the size the library shows it at
+memory: {bytes: 1312, extras: true}
+# Beside every tile's attributes (catalogue/_tile.yaml): whether Home Assistant only assumes its state, for its power
+# keys as Home Assistant's dialog has them (firmware 0.39.0).
+attributes: [assumed_state]
+# A tile that grows suggests the volume over the playback keys (docs/CATALOGUE.md, "A tile that grows").
+grow: [volume_playback]
+controls:
+  volume:
+    needs: {actions: [media_player.volume_set, media_player.volume_mute]}
+  playback:
+    needs: {actions: [media_player.media_play_pause, media_player.media_play, media_player.media_pause, media_player.media_next_track, media_player.media_previous_track]}
+  # Both, Home Assistant's volume slider and playback features stacked: the volume over the keys on a card with a second
+  # row for it, drawn by a screen that says media_rows (its hello); an older one draws the keys.
+  volume_playback:
+    of: [volume, playback]
+    rows: 2
+    screen: {feature: media_rows, else: playback}
+    one_row: volume
+inline:
+  control: volume
+  needs: {actions: [media_player.volume_set]}
+# The library shows it with the album cover behind it from two cells up (docs/CATALOGUE.md, "The library's tiles").
+showcase: cover
+displays:
+  standard: {}
+  watch: {}
+  # The album cover dimmed behind the whole card, on a board that draws pictures, not on a whole page: in the icon's
+  # place since firmware 0.2.78, over taller cards since 0.3.1, over every size since the picture system.
+  cover:
+    screen: {pictures: true, firmware: 0.2.78}
+    sizes: {full: false}
+  # A favourite (firmware 0.24.0): one playlist, album, artist or show from the player's library, started with a tap on
+  # the speaker chosen for it, or where the player plays. Its cover fills the tile on a board that draws pictures.
+  favorite:
+    needs: {features: [BROWSE_MEDIA]}
+    screen: {firmware: 0.24.0}
+    sizes: {full: false}
+# What a favourite sets as it starts (app 0.4.84), each where Home Assistant lists the action for the player: its own
+# shuffle and repeat. The add-on sets them; the screen knows nothing of them.
+favorite:
+  shuffle:
+    needs: {actions: [media_player.shuffle_set]}
+  repeat:
+    needs: {actions: [media_player.repeat_set]}

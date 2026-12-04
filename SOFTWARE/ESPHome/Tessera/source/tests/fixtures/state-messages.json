@@ -1,0 +1,1267 @@
+{
+ "about": "core.state_message of every example in tools/tile_memory_examples.json and of an entity of every type with every attribute, before the attributes moved into the catalogue (tests/test_catalogue.py Attributes), and `week` where a screen that draws the weather week gets another. Keys sorted: the add-on sent them in the order of a set.",
+ "every": [
+  "action",
+  "activity_list",
+  "apparent_temperature",
+  "assumed_state",
+  "available_modes",
+  "battery_level",
+  "brightness",
+  "changed_by",
+  "code_arm_required",
+  "code_format",
+  "color_temp_kelvin",
+  "current_activity",
+  "current_humidity",
+  "current_position",
+  "current_temperature",
+  "current_tilt_position",
+  "device_class",
+  "duration",
+  "effect",
+  "fan_mode",
+  "fan_modes",
+  "fan_speed",
+  "fan_speed_list",
+  "finishes_at",
+  "friendly_name",
+  "hs_color",
+  "humidity",
+  "hvac_action",
+  "hvac_modes",
+  "is_volume_muted",
+  "made_up",
+  "max",
+  "max_color_temp_kelvin",
+  "max_humidity",
+  "max_temp",
+  "media_title",
+  "min",
+  "min_color_temp_kelvin",
+  "min_humidity",
+  "min_temp",
+  "mode",
+  "next_rising",
+  "next_setting",
+  "options",
+  "percentage",
+  "precipitation_unit",
+  "pressure",
+  "pressure_unit",
+  "remaining",
+  "step",
+  "supported_color_modes",
+  "supported_features",
+  "swing_mode",
+  "swing_modes",
+  "target_humidity_step",
+  "target_temp_high",
+  "target_temp_low",
+  "target_temp_step",
+  "temperature",
+  "temperature_unit",
+  "unit_of_measurement",
+  "visibility",
+  "visibility_unit",
+  "volume_level",
+  "wind_bearing",
+  "wind_speed",
+  "wind_speed_unit"
+ ],
+ "messages": [
+  {
+   "case": "alarm_control_panel example 0",
+   "entity": "alarm_control_panel.living_room_floor_lamp_left",
+   "state": "armed_away",
+   "attributes": {
+    "friendly_name": "Living Room Floor Lamp Left Side",
+    "code_format": "number",
+    "changed_by": "Alarm keypad in the hallway by the front door",
+    "code_arm_required": true,
+    "supported_features": 63
+   },
+   "message": "{\"a\":{\"changed_by\":\"Alarm keypad in the hallway by the front door\",\"code_arm_required\":true,\"code_format\":\"number\",\"supported_features\":63},\"entity\":\"alarm_control_panel.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"armed_away\",\"v\":1}"
+  },
+  {
+   "case": "automation example 0",
+   "entity": "automation.living_room_floor_lamp_left",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Living Room Floor Lamp Left Side",
+    "last_triggered": "2026-10-03T08:49:14.886345+00:00",
+    "mode": "single",
+    "current": 0,
+    "id": "1700000000000"
+   },
+   "message": "{\"a\":{},\"entity\":\"automation.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "binary_sensor example 0",
+   "entity": "binary_sensor.living_room_floor_lamp_left",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Living Room Floor Lamp Left Side",
+    "device_class": "motion"
+   },
+   "message": "{\"a\":{\"device_class\":\"motion\"},\"entity\":\"binary_sensor.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "button example 0",
+   "entity": "button.living_room_floor_lamp_left",
+   "state": "2026-10-03T06:49:14.886345+00:00",
+   "attributes": {
+    "friendly_name": "Living Room Floor Lamp Left Side"
+   },
+   "message": "{\"a\":{},\"entity\":\"button.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"2026-10-03T06:49:14.886345+00:00\",\"v\":1}"
+  },
+  {
+   "case": "camera example 0",
+   "entity": "camera.living_room_floor_lamp_left",
+   "state": "idle",
+   "attributes": {
+    "access_token": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "file_path": "/config/www/bench-cams/cam_a.jpg",
+    "entity_picture": "/api/camera_proxy/camera.living_room_floor_lamp_left?token=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "friendly_name": "Living Room Floor Lamp Left Side",
+    "supported_features": 0
+   },
+   "message": "{\"a\":{\"supported_features\":0},\"entity\":\"camera.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"idle\",\"v\":1}"
+  },
+  {
+   "case": "climate example 0",
+   "entity": "climate.living_room_floor_lamp_left",
+   "state": "heat_cool",
+   "attributes": {
+    "friendly_name": "Living Room Floor Lamp Left Side",
+    "hvac_modes": [
+     "off",
+     "heat",
+     "cool",
+     "heat_cool",
+     "auto",
+     "dry",
+     "fan_only"
+    ],
+    "fan_modes": [
+     "auto",
+     "low",
+     "medium",
+     "high",
+     "top",
+     "middle",
+     "focus",
+     "diffuse"
+    ],
+    "swing_modes": [
+     "off",
+     "vertical",
+     "horizontal",
+     "both",
+     "swing_on",
+     "swing_off"
+    ],
+    "preset_modes": [
+     "eco",
+     "away",
+     "boost",
+     "comfort",
+     "home",
+     "sleep",
+     "activity"
+    ],
+    "hvac_action": "heating",
+    "current_temperature": 20.5,
+    "temperature": null,
+    "target_temp_low": 19.5,
+    "target_temp_high": 23.5,
+    "current_humidity": 47,
+    "humidity": 50,
+    "fan_mode": "medium",
+    "swing_mode": "vertical",
+    "preset_mode": "comfort",
+    "min_temp": 7,
+    "max_temp": 35,
+    "target_temp_step": 0.5,
+    "supported_features": 511
+   },
+   "message": "{\"a\":{\"current_humidity\":47,\"current_temperature\":20.5,\"fan_mode\":\"medium\",\"fan_modes\":[\"auto\",\"low\",\"medium\",\"high\",\"top\",\"middle\",\"focus\",\"diffuse\"],\"humidity\":50,\"hvac_action\":\"heating\",\"hvac_modes\":[\"off\",\"heat\",\"cool\",\"heat_cool\",\"auto\",\"dry\",\"fan_only\"],\"max_temp\":35,\"min_temp\":7,\"supported_features\":511,\"swing_mode\":\"vertical\",\"swing_modes\":[\"off\",\"vertical\",\"horizontal\",\"both\",\"swing_on\",\"swing_off\"],\"target_temp_high\":23.5,\"target_temp_low\":19.5,\"target_temp_step\":0.5},\"entity\":\"climate.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"heat_cool\",\"v\":1}"
+  },
+  {
+   "case": "cover example 0",
+   "entity": "cover.living_room_floor_lamp_left",
+   "state": "open",
+   "attributes": {
+    "friendly_name": "Living Room Floor Lamp Left Side",
+    "current_position": 64,
+    "current_tilt_position": 40,
+    "device_class": "blind",
+    "supported_features": 255
+   },
+   "message": "{\"a\":{\"current_position\":64,\"current_tilt_position\":40,\"device_class\":\"blind\",\"supported_features\":255},\"entity\":\"cover.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"open\",\"v\":1}"
+  },
+  {
+   "case": "fan example 0",
+   "entity": "fan.living_room_floor_lamp_left",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Living Room Floor Lamp Left Side",
+    "percentage": 66,
+    "percentage_step": 33.33,
+    "preset_mode": "Natural breeze",
+    "preset_modes": [
+     "Natural breeze",
+     "Sleep quietly",
+     "Turbo boost"
+    ],
+    "oscillating": true,
+    "direction": "forward",
+    "supported_features": 63
+   },
+   "message": "{\"a\":{\"percentage\":66,\"supported_features\":63},\"entity\":\"fan.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "humidifier example 0",
+   "entity": "humidifier.laundry_room_dehumidifier_by_the_window",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Laundry Room Dehumidifier By The Window",
+    "device_class": "dehumidifier",
+    "available_modes": [
+     "normal",
+     "eco",
+     "away",
+     "boost",
+     "comfort",
+     "home",
+     "sleep",
+     "auto"
+    ],
+    "mode": "comfort",
+    "action": "drying",
+    "current_humidity": 68.5,
+    "humidity": 55,
+    "min_humidity": 30,
+    "max_humidity": 80,
+    "target_humidity_step": 1,
+    "supported_features": 1
+   },
+   "message": "{\"a\":{\"action\":\"drying\",\"available_modes\":[\"normal\",\"eco\",\"away\",\"boost\",\"comfort\",\"home\",\"sleep\",\"auto\"],\"current_humidity\":68.5,\"device_class\":\"dehumidifier\",\"humidity\":55,\"max_humidity\":80,\"min_humidity\":30,\"mode\":\"comfort\",\"supported_features\":1,\"target_humidity_step\":1},\"entity\":\"humidifier.laundry_room_dehumidifier_by_the_window\",\"i\":0,\"name\":\"Laundry Room Dehumidifier By The Window\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "image example 0",
+   "entity": "image.living_room_floor_lamp_left",
+   "state": "2026-10-03T09:00:00+00:00",
+   "attributes": {
+    "friendly_name": "Living Room Floor Lamp Left Side",
+    "access_token": "0123456789abcdef",
+    "entity_picture": "/api/image_proxy/image.living_room_floor_lamp_left?token=0123456789abcdef"
+   },
+   "message": "{\"a\":{},\"entity\":\"image.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"2026-10-03T09:00:00+00:00\",\"v\":1}"
+  },
+  {
+   "case": "input_boolean example 0",
+   "entity": "input_boolean.living_room_floor_lamp_left",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Living Room Floor Lamp Left Side"
+   },
+   "message": "{\"a\":{},\"entity\":\"input_boolean.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "input_button example 0",
+   "entity": "input_button.living_room_floor_lamp_left",
+   "state": "2026-10-03T06:49:14.886345+00:00",
+   "attributes": {
+    "friendly_name": "Living Room Floor Lamp Left Side"
+   },
+   "message": "{\"a\":{},\"entity\":\"input_button.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"2026-10-03T06:49:14.886345+00:00\",\"v\":1}"
+  },
+  {
+   "case": "input_number example 0",
+   "entity": "input_number.living_room_floor_lamp_left",
+   "state": "42.5",
+   "attributes": {
+    "friendly_name": "Living Room Floor Lamp Left Side",
+    "min": 0,
+    "max": 100,
+    "step": 0.5,
+    "mode": "slider",
+    "unit_of_measurement": "%"
+   },
+   "message": "{\"a\":{\"max\":100,\"min\":0,\"step\":0.5,\"unit_of_measurement\":\"%\"},\"entity\":\"input_number.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"42.5\",\"v\":1}"
+  },
+  {
+   "case": "input_select example 0",
+   "entity": "input_select.living_room_floor_lamp_left",
+   "state": "Morning wake up scene 1",
+   "attributes": {
+    "friendly_name": "Living Room Floor Lamp Left Side",
+    "options": [
+     "Morning wake up scene 1",
+     "Movie night dim scene 1",
+     "Dinner party warm scene 1",
+     "Reading corner bright scene 1",
+     "Away from home eco scene 1",
+     "Morning wake up scene 2",
+     "Movie night dim scene 2",
+     "Dinner party warm scene 2",
+     "Reading corner bright scene 2",
+     "Away from home eco scene 2",
+     "Morning wake up scene 3",
+     "Movie night dim scene 3",
+     "Dinner party warm scene 3",
+     "Reading corner bright scene 3",
+     "Away from home eco scene 3",
+     "Morning wake up scene 4",
+     "Movie night dim scene 4",
+     "Dinner party warm scene 4",
+     "Reading corner bright scene 4",
+     "Away from home eco scene 4",
+     "Morning wake up scene 5",
+     "Movie night dim scene 5",
+     "Dinner party warm scene 5",
+     "Reading corner bright scene 5",
+     "Away from home eco scene 5"
+    ]
+   },
+   "message": "{\"a\":{\"options\":[\"Morning wake up scene 1\",\"Movie night dim scene 1\",\"Dinner party warm scene 1\",\"Reading corner bright scene 1\",\"Away from home eco scene 1\",\"Morning wake up scene 2\",\"Movie night dim scene 2\",\"Dinner party warm scene 2\",\"Reading corner bright scene 2\",\"Away from home eco scene 2\",\"Morning wake up scene 3\",\"Movie night dim scene 3\",\"Dinner party warm scene 3\",\"Reading corner bright scene 3\",\"Away from home eco scene 3\",\"Morning wake up scene 4\"]},\"entity\":\"input_select.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"Morning wake up scene 1\",\"v\":1}"
+  },
+  {
+   "case": "light example 0",
+   "entity": "light.living_room_floor_lamp_left",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Living Room Floor Lamp Left Side",
+    "brightness": 180,
+    "color_mode": "hs",
+    "hs_color": [
+     30.5,
+     70.2
+    ],
+    "supported_color_modes": [
+     "hs",
+     "color_temp"
+    ],
+    "min_color_temp_kelvin": 2000,
+    "max_color_temp_kelvin": 6500,
+    "color_temp_kelvin": null,
+    "effect": "Rainbow running with sparkles",
+    "effect_list": [
+     "Effect number 0 with a long name",
+     "Effect number 1 with a long name",
+     "Effect number 2 with a long name",
+     "Effect number 3 with a long name",
+     "Effect number 4 with a long name",
+     "Effect number 5 with a long name",
+     "Effect number 6 with a long name",
+     "Effect number 7 with a long name",
+     "Effect number 8 with a long name",
+     "Effect number 9 with a long name",
+     "Effect number 10 with a long name",
+     "Effect number 11 with a long name",
+     "Effect number 12 with a long name",
+     "Effect number 13 with a long name",
+     "Effect number 14 with a long name",
+     "Effect number 15 with a long name",
+     "Effect number 16 with a long name",
+     "Effect number 17 with a long name",
+     "Effect number 18 with a long name",
+     "Effect number 19 with a long name",
+     "Effect number 20 with a long name",
+     "Effect number 21 with a long name",
+     "Effect number 22 with a long name",
+     "Effect number 23 with a long name",
+     "Effect number 24 with a long name",
+     "Effect number 25 with a long name",
+     "Effect number 26 with a long name",
+     "Effect number 27 with a long name",
+     "Effect number 28 with a long name",
+     "Effect number 29 with a long name",
+     "Effect number 30 with a long name",
+     "Effect number 31 with a long name",
+     "Effect number 32 with a long name",
+     "Effect number 33 with a long name",
+     "Effect number 34 with a long name",
+     "Effect number 35 with a long name",
+     "Effect number 36 with a long name",
+     "Effect number 37 with a long name",
+     "Effect number 38 with a long name",
+     "Effect number 39 with a long name",
+     "Effect number 40 with a long name",
+     "Effect number 41 with a long name",
+     "Effect number 42 with a long name",
+     "Effect number 43 with a long name",
+     "Effect number 44 with a long name",
+     "Effect number 45 with a long name",
+     "Effect number 46 with a long name",
+     "Effect number 47 with a long name",
+     "Effect number 48 with a long name",
+     "Effect number 49 with a long name",
+     "Effect number 50 with a long name",
+     "Effect number 51 with a long name",
+     "Effect number 52 with a long name",
+     "Effect number 53 with a long name",
+     "Effect number 54 with a long name",
+     "Effect number 55 with a long name",
+     "Effect number 56 with a long name",
+     "Effect number 57 with a long name",
+     "Effect number 58 with a long name",
+     "Effect number 59 with a long name"
+    ],
+    "supported_features": 44
+   },
+   "message": "{\"a\":{\"brightness\":180,\"effect\":\"Rainbow running with sparkles\",\"hs_color\":[30.5,70.2],\"max_color_temp_kelvin\":6500,\"min_color_temp_kelvin\":2000,\"supported_color_modes\":[\"hs\",\"color_temp\"],\"supported_features\":44},\"entity\":\"light.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "lock example 0",
+   "entity": "lock.living_room_floor_lamp_left",
+   "state": "locked",
+   "attributes": {
+    "friendly_name": "Living Room Floor Lamp Left Side",
+    "code_format": "^\\d{4,8}$",
+    "changed_by": "Sam via the Nuki app on his phone at the front door",
+    "supported_features": 1
+   },
+   "message": "{\"a\":{\"changed_by\":\"Sam via the Nuki app on his phone at the front d\",\"code_format\":\"^\\\\d{4,8}$\",\"supported_features\":1},\"entity\":\"lock.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"locked\",\"v\":1}"
+  },
+  {
+   "case": "media_player example 0",
+   "entity": "media_player.living_room_floor_lamp_left",
+   "state": "playing",
+   "attributes": {
+    "friendly_name": "Living Room Floor Lamp Left Side",
+    "media_title": "Bohemian Rhapsody - Remastered 2011 (Live at Wembley Stadium, July 1986)",
+    "media_artist": "Queen featuring Freddie Mercury and the Wembley Stadium Choir",
+    "media_album_name": "Live at Wembley Stadium (Deluxe Remastered Anniversary Edition)",
+    "media_content_type": "music",
+    "media_duration": 354,
+    "media_position": 120,
+    "media_position_updated_at": "2026-10-03T09:49:14.886345+00:00",
+    "entity_picture": "/api/media_player_proxy/media_player.living_room_floor_lamp_left?token=3f1a9c2b7d8e4f60a1b2c3d4e5f60718&cache=9d8c7b6a",
+    "source": "Kitchen Sonos Era 300",
+    "source_list": [
+     "Radio 538 Non-Stop Hits",
+     "NPO Radio 2 Top 2000 Live",
+     "Spotify Discover Weekly",
+     "Kitchen Sonos Era 300",
+     "Living Room Sonos Arc Ultra",
+     "Bedroom Sonos One SL",
+     "Qmusic Foute Uur Classics",
+     "BBC Radio 6 Music",
+     "Chill Lofi Study Beats",
+     "Jazz Classics Collection",
+     "Office Sonos Five Stereo",
+     "Garden Sonos Move 2",
+     "Bathroom Sonos Roam 2",
+     "Kids Room Sonos One",
+     "Dinner With Friends Mix",
+     "Deep Focus Instrumental"
+    ],
+    "volume_level": 0.35,
+    "is_volume_muted": false,
+    "shuffle": true,
+    "repeat": "all",
+    "sound_mode": "Movie",
+    "sound_mode_list": [
+     "Music",
+     "Movie",
+     "Night",
+     "Speech Enhancement"
+    ],
+    "group_members": [
+     "media_player.living_room_floor_lamp_left",
+     "media_player.kitchen_island_pendant_lights",
+     "media_player.master_bedroom_ceiling_spots"
+    ],
+    "supported_features": 4194303
+   },
+   "message": "{\"a\":{\"is_volume_muted\":false,\"media_title\":\"Bohemian Rhapsody - Remastered 2011 (Live at Wem\",\"supported_features\":4194303,\"volume_level\":0.35},\"entity\":\"media_player.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"playing\",\"v\":1}"
+  },
+  {
+   "case": "number example 0",
+   "entity": "number.living_room_floor_lamp_left",
+   "state": "42.5",
+   "attributes": {
+    "friendly_name": "Living Room Floor Lamp Left Side",
+    "min": 0,
+    "max": 100,
+    "step": 0.5,
+    "mode": "slider",
+    "unit_of_measurement": "%"
+   },
+   "message": "{\"a\":{\"max\":100,\"min\":0,\"step\":0.5,\"unit_of_measurement\":\"%\"},\"entity\":\"number.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"42.5\",\"v\":1}"
+  },
+  {
+   "case": "person example 0",
+   "entity": "person.living_room_floor_lamp_left",
+   "state": "Office at the Science Park",
+   "attributes": {
+    "friendly_name": "Living Room Floor Lamp Left Side",
+    "latitude": 52.356,
+    "longitude": 4.955,
+    "gps_accuracy": 12,
+    "source": "device_tracker.phone_of_someone"
+   },
+   "message": "{\"a\":{},\"entity\":\"person.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"Office at the Science Park\",\"v\":1}"
+  },
+  {
+   "case": "remote example 0",
+   "entity": "remote.living_room_floor_lamp_left",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Living Room Floor Lamp Left Side",
+    "activity_list": [
+     "Watch Apple TV 4K",
+     "Watch Netflix on Shield",
+     "Play PlayStation 5",
+     "Listen to Spotify",
+     "Watch Ziggo Live TV",
+     "Listen to Vinyl Records",
+     "Karaoke Night Party",
+     "Watch Blu-ray Movies",
+     "Video Call on Big Screen",
+     "Watch YouTube Kids",
+     "Sports Mode Surround",
+     "Power Off All"
+    ],
+    "current_activity": "Watch Netflix on Shield",
+    "supported_features": 7
+   },
+   "message": "{\"a\":{\"activity_list\":[\"Watch Apple TV 4K\",\"Watch Netflix on Shield\",\"Play PlayStation 5\",\"Listen to Spotify\",\"Watch Ziggo Live TV\",\"Listen to Vinyl Records\",\"Karaoke Night Party\",\"Watch Blu-ray Movies\",\"Video Call on Big Screen\",\"Watch YouTube Kids\",\"Sports Mode Surround\",\"Power Off All\"],\"current_activity\":\"Watch Netflix on Shield\",\"supported_features\":7},\"entity\":\"remote.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "scene example 0",
+   "entity": "scene.living_room_floor_lamp_left",
+   "state": "2026-10-03T06:49:14.886345+00:00",
+   "attributes": {
+    "friendly_name": "Living Room Floor Lamp Left Side"
+   },
+   "message": "{\"a\":{},\"entity\":\"scene.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"2026-10-03T06:49:14.886345+00:00\",\"v\":1}"
+  },
+  {
+   "case": "screen example 0",
+   "entity": "screen.clock",
+   "state": "ok",
+   "attributes": {},
+   "message": "{\"a\":{},\"entity\":\"screen.clock\",\"i\":0,\"name\":\"Clock\",\"o\":{},\"op\":\"state\",\"state\":\"ok\",\"v\":1}"
+  },
+  {
+   "case": "script example 0",
+   "entity": "script.living_room_floor_lamp_left",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Living Room Floor Lamp Left Side",
+    "last_triggered": "2026-10-03T07:49:14.886345+00:00",
+    "mode": "single",
+    "current": 0
+   },
+   "message": "{\"a\":{},\"entity\":\"script.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"off\",\"v\":1}"
+  },
+  {
+   "case": "select example 0",
+   "entity": "select.living_room_floor_lamp_left",
+   "state": "Morning wake up scene 1",
+   "attributes": {
+    "friendly_name": "Living Room Floor Lamp Left Side",
+    "options": [
+     "Morning wake up scene 1",
+     "Movie night dim scene 1",
+     "Dinner party warm scene 1",
+     "Reading corner bright scene 1",
+     "Away from home eco scene 1",
+     "Morning wake up scene 2",
+     "Movie night dim scene 2",
+     "Dinner party warm scene 2",
+     "Reading corner bright scene 2",
+     "Away from home eco scene 2",
+     "Morning wake up scene 3",
+     "Movie night dim scene 3",
+     "Dinner party warm scene 3",
+     "Reading corner bright scene 3",
+     "Away from home eco scene 3",
+     "Morning wake up scene 4",
+     "Movie night dim scene 4",
+     "Dinner party warm scene 4",
+     "Reading corner bright scene 4",
+     "Away from home eco scene 4",
+     "Morning wake up scene 5",
+     "Movie night dim scene 5",
+     "Dinner party warm scene 5",
+     "Reading corner bright scene 5",
+     "Away from home eco scene 5"
+    ]
+   },
+   "message": "{\"a\":{\"options\":[\"Morning wake up scene 1\",\"Movie night dim scene 1\",\"Dinner party warm scene 1\",\"Reading corner bright scene 1\",\"Away from home eco scene 1\",\"Morning wake up scene 2\",\"Movie night dim scene 2\",\"Dinner party warm scene 2\",\"Reading corner bright scene 2\",\"Away from home eco scene 2\",\"Morning wake up scene 3\",\"Movie night dim scene 3\",\"Dinner party warm scene 3\",\"Reading corner bright scene 3\",\"Away from home eco scene 3\",\"Morning wake up scene 4\"]},\"entity\":\"select.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"Morning wake up scene 1\",\"v\":1}"
+  },
+  {
+   "case": "sensor example 0",
+   "entity": "sensor.living_room_floor_lamp_left",
+   "state": "23.47",
+   "attributes": {
+    "friendly_name": "Living Room Floor Lamp Left Side",
+    "unit_of_measurement": "µg/m³",
+    "device_class": "pm25",
+    "state_class": "measurement"
+   },
+   "message": "{\"a\":{\"device_class\":\"pm25\",\"unit_of_measurement\":\"µg/m³\"},\"entity\":\"sensor.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"23.47\",\"v\":1}"
+  },
+  {
+   "case": "sun example 0",
+   "entity": "sun.sun",
+   "state": "above_horizon",
+   "attributes": {
+    "next_dawn": "2026-10-04T05:13:50.378559+00:00",
+    "next_dusk": "2026-10-03T17:49:01.625528+00:00",
+    "next_midnight": "2026-10-03T23:30:49+00:00",
+    "next_noon": "2026-10-03T11:31:16+00:00",
+    "next_rising": "2026-10-04T05:48:05.831429+00:00",
+    "next_setting": "2026-10-03T17:14:53.313341+00:00",
+    "elevation": 29.9,
+    "azimuth": 149.88,
+    "rising": true,
+    "friendly_name": "Sun"
+   },
+   "message": "{\"a\":{\"next_rising\":\"2026-10-04T05:48:05.831429+00:00\",\"next_setting\":\"2026-10-03T17:14:53.313341+00:00\"},\"entity\":\"sun.sun\",\"i\":0,\"name\":\"Sun\",\"o\":{},\"op\":\"state\",\"state\":\"above_horizon\",\"v\":1}"
+  },
+  {
+   "case": "switch example 0",
+   "entity": "switch.living_room_floor_lamp_left",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Living Room Floor Lamp Left Side"
+   },
+   "message": "{\"a\":{},\"entity\":\"switch.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "timer example 0",
+   "entity": "timer.living_room_floor_lamp_left",
+   "state": "active",
+   "attributes": {
+    "friendly_name": "Living Room Floor Lamp Left Side",
+    "duration": "0:45:00",
+    "remaining": "0:31:12",
+    "finishes_at": "2026-10-03T10:20:14.886345+00:00",
+    "editable": true,
+    "restore": true
+   },
+   "message": "{\"a\":{\"duration\":\"0:45:00\",\"finishes_at\":\"2026-10-03T10:20:14.886345+00:00\",\"remaining\":\"0:31:12\"},\"entity\":\"timer.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"active\",\"v\":1}"
+  },
+  {
+   "case": "vacuum example 0",
+   "entity": "vacuum.living_room_floor_lamp_left",
+   "state": "cleaning",
+   "attributes": {
+    "friendly_name": "Living Room Floor Lamp Left Side",
+    "fan_speed_list": [
+     "Silent night mode",
+     "Standard cleaning",
+     "Strong suction",
+     "Turbo max power",
+     "Gentle mopping only",
+     "Custom room settings",
+     "Carpet boost automatic",
+     "Off"
+    ],
+    "fan_speed": "Strong suction",
+    "battery_level": 76,
+    "status": "Cleaning the living room and hallway",
+    "supported_features": 16383
+   },
+   "message": "{\"a\":{\"battery_level\":76,\"fan_speed\":\"Strong suction\",\"fan_speed_list\":[\"Silent night mode\",\"Standard cleaning\",\"Strong suction\",\"Turbo max power\"],\"supported_features\":16383},\"entity\":\"vacuum.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"cleaning\",\"v\":1}"
+  },
+  {
+   "case": "weather example 0",
+   "entity": "weather.living_room_floor_lamp_left",
+   "state": "rainy",
+   "attributes": {
+    "temperature": -12,
+    "temperature_unit": "°F",
+    "humidity": 54,
+    "pressure": 987.0,
+    "pressure_unit": "inHg",
+    "wind_speed": 4.8,
+    "wind_speed_unit": "mph",
+    "visibility_unit": "mi",
+    "precipitation_unit": "in",
+    "attribution": "Powered by Home Assistant",
+    "friendly_name": "Living Room Floor Lamp Left Side",
+    "supported_features": 7
+   },
+   "message": "{\"a\":{\"humidity\":54,\"supported_features\":7,\"temperature\":-12,\"temperature_unit\":\"°F\",\"wind_speed\":4.8,\"wind_speed_unit\":\"mph\"},\"entity\":\"weather.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"rainy\",\"v\":1}",
+   "week": "{\"a\":{\"humidity\":54,\"precipitation_unit\":\"in\",\"pressure\":987.0,\"pressure_unit\":\"inHg\",\"supported_features\":7,\"temperature\":-12,\"temperature_unit\":\"°F\",\"visibility_unit\":\"mi\",\"wind_speed\":4.8,\"wind_speed_unit\":\"mph\"},\"entity\":\"weather.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{},\"op\":\"state\",\"state\":\"rainy\",\"v\":1}"
+  },
+  {
+   "case": "calendar example 0",
+   "entity": "calendar.example",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Family",
+    "message": "Planning session",
+    "all_day": false,
+    "start_time": "2026-10-11 13:50:00",
+    "end_time": "2026-10-11 15:20:00",
+    "location": "Room A",
+    "description": ""
+   },
+   "message": "{\"a\":{},\"entity\":\"calendar.example\",\"i\":0,\"name\":\"Family\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "todo example 0",
+   "entity": "todo.example",
+   "state": "12",
+   "attributes": {
+    "friendly_name": "Shopping list",
+    "supported_features": 15
+   },
+   "message": "{\"a\":{\"supported_features\":15},\"entity\":\"todo.example\",\"i\":0,\"name\":\"Shopping list\",\"o\":{},\"op\":\"state\",\"state\":\"12\",\"v\":1}"
+  },
+  {
+   "case": "text example 0",
+   "entity": "text.living_room_floor_lamp_left",
+   "state": "Посылки оставляйте у боковой двери за калиткой, позвоните дважды и подождите. Посылки оставляйте у боковой двери за калиткой, позвоните дважды и подождите. Посылки оставляйте у боковой двери за калиткой, позвоните дважды и подождите. Посылки оставляйте у ",
+   "attributes": {
+    "friendly_name": "Living Room Floor Lamp Left Side",
+    "mode": "text",
+    "min": 0,
+    "max": 255,
+    "pattern": null
+   },
+   "message": "{\"a\":{\"max\":255,\"min\":0,\"mode\":\"text\"},\"entity\":\"text.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{\"icon\":\"F060E\"},\"op\":\"state\",\"state\":\"Посылки оставляйте у боковой двери за калиткой, позвоните дважды и подождите. Посылки оставляйте у боковой двери за калиткой, позвоните дважды и подождите. Посылки оставляйте у боковой двери за калиткой, позвоните дважды и подождите. Посылки оставляйте у \",\"v\":1}"
+  },
+  {
+   "case": "input_text example 0",
+   "entity": "input_text.living_room_floor_lamp_left",
+   "state": "Посылки оставляйте у боковой двери за калиткой, позвоните дважды и подождите. Посылки оставляйте у боковой двери за калиткой, позвоните дважды и подождите. Посылки оставляйте у боковой двери за калиткой, позвоните дважды и подождите. Посылки оставляйте у ",
+   "attributes": {
+    "friendly_name": "Living Room Floor Lamp Left Side",
+    "mode": "password",
+    "min": 0,
+    "max": 100,
+    "pattern": null,
+    "editable": true
+   },
+   "message": "{\"a\":{\"max\":100,\"min\":0,\"mode\":\"password\"},\"entity\":\"input_text.living_room_floor_lamp_left\",\"i\":0,\"name\":\"Living Room Floor Lamp Left Side\",\"o\":{\"icon\":\"F060E\"},\"op\":\"state\",\"state\":\"Посылки оставляйте у боковой двери за калиткой, позвоните дважды и подождите. Посылки оставляйте у боковой двери за калиткой, позвоните дважды и подождите. Посылки оставляйте у боковой двери за калиткой, позвоните дважды и подождите. Посылки оставляйте у \",\"v\":1}"
+  },
+  {
+   "case": "alarm_control_panel every attribute as words",
+   "entity": "alarm_control_panel.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"alarm_control_panel.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "alarm_control_panel every attribute as numbers",
+   "entity": "alarm_control_panel.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"alarm_control_panel.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "automation every attribute as words",
+   "entity": "automation.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"automation.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "automation every attribute as numbers",
+   "entity": "automation.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"automation.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "binary_sensor every attribute as words",
+   "entity": "binary_sensor.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"binary_sensor.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "binary_sensor every attribute as numbers",
+   "entity": "binary_sensor.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"binary_sensor.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "button every attribute as words",
+   "entity": "button.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"button.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "button every attribute as numbers",
+   "entity": "button.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"button.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "calendar every attribute as words",
+   "entity": "calendar.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"calendar.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "calendar every attribute as numbers",
+   "entity": "calendar.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"calendar.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "camera every attribute as words",
+   "entity": "camera.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"camera.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "camera every attribute as numbers",
+   "entity": "camera.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"camera.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "climate every attribute as words",
+   "entity": "climate.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"climate.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "climate every attribute as numbers",
+   "entity": "climate.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"climate.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "cover every attribute as words",
+   "entity": "cover.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"assumed_state\":true,\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"cover.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "cover every attribute as numbers",
+   "entity": "cover.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"assumed_state\":true,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"cover.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "device_tracker every attribute as words",
+   "entity": "device_tracker.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"device_tracker.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{\"icon\":\"F0004\"},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "device_tracker every attribute as numbers",
+   "entity": "device_tracker.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"device_tracker.every\",\"i\":0,\"name\":\"7\",\"o\":{\"icon\":\"F0004\"},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "fan every attribute as words",
+   "entity": "fan.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"fan.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "fan every attribute as numbers",
+   "entity": "fan.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"fan.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "humidifier every attribute as words",
+   "entity": "humidifier.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"action\":\"value of action\",\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"available_modes\":\"value of available_modes\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_humidity\":\"value of max_humidity\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_humidity\":\"value of min_humidity\",\"min_temp\":\"value of min_temp\",\"mode\":\"value of mode\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_humidity_step\":\"value of target_humidity_step\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"humidifier.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "humidifier every attribute as numbers",
+   "entity": "humidifier.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"action\":7,\"activity_list\":7,\"apparent_temperature\":7,\"available_modes\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_humidity\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_humidity\":7,\"min_temp\":7,\"mode\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_humidity_step\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"humidifier.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "image every attribute as words",
+   "entity": "image.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"image.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "image every attribute as numbers",
+   "entity": "image.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"image.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "input_boolean every attribute as words",
+   "entity": "input_boolean.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"input_boolean.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "input_boolean every attribute as numbers",
+   "entity": "input_boolean.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"input_boolean.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "input_button every attribute as words",
+   "entity": "input_button.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"input_button.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "input_button every attribute as numbers",
+   "entity": "input_button.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"input_button.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "input_number every attribute as words",
+   "entity": "input_number.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"input_number.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "input_number every attribute as numbers",
+   "entity": "input_number.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"input_number.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "input_select every attribute as words",
+   "entity": "input_select.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"input_select.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "input_select every attribute as numbers",
+   "entity": "input_select.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"input_select.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "input_text every attribute as words",
+   "entity": "input_text.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"mode\":\"value of mode\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"input_text.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{\"icon\":\"F060E\"},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "input_text every attribute as numbers",
+   "entity": "input_text.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"mode\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"input_text.every\",\"i\":0,\"name\":\"7\",\"o\":{\"icon\":\"F060E\"},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "light every attribute as words",
+   "entity": "light.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"light.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "light every attribute as numbers",
+   "entity": "light.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"light.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "lock every attribute as words",
+   "entity": "lock.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"assumed_state\":true,\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"lock.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "lock every attribute as numbers",
+   "entity": "lock.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"assumed_state\":true,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"lock.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "media_player every attribute as words",
+   "entity": "media_player.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"assumed_state\":true,\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"media_player.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "media_player every attribute as numbers",
+   "entity": "media_player.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"assumed_state\":true,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"media_player.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "number every attribute as words",
+   "entity": "number.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"number.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "number every attribute as numbers",
+   "entity": "number.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"number.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "person every attribute as words",
+   "entity": "person.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"person.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "person every attribute as numbers",
+   "entity": "person.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"person.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "remote every attribute as words",
+   "entity": "remote.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"remote.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "remote every attribute as numbers",
+   "entity": "remote.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"remote.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "scene every attribute as words",
+   "entity": "scene.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"scene.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "scene every attribute as numbers",
+   "entity": "scene.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"scene.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "screen every attribute as words",
+   "entity": "screen.clock",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{},\"entity\":\"screen.clock\",\"i\":0,\"name\":\"Clock\",\"o\":{},\"op\":\"state\",\"state\":\"ok\",\"v\":1}"
+  },
+  {
+   "case": "screen every attribute as numbers",
+   "entity": "screen.clock",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{},\"entity\":\"screen.clock\",\"i\":0,\"name\":\"Clock\",\"o\":{},\"op\":\"state\",\"state\":\"ok\",\"v\":1}"
+  },
+  {
+   "case": "script every attribute as words",
+   "entity": "script.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"script.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "script every attribute as numbers",
+   "entity": "script.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"script.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "select every attribute as words",
+   "entity": "select.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"select.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "select every attribute as numbers",
+   "entity": "select.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"select.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "sensor every attribute as words",
+   "entity": "sensor.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"sensor.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "sensor every attribute as numbers",
+   "entity": "sensor.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"sensor.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "sun every attribute as words",
+   "entity": "sun.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"sun.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "sun every attribute as numbers",
+   "entity": "sun.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"sun.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "switch every attribute as words",
+   "entity": "switch.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"switch.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "switch every attribute as numbers",
+   "entity": "switch.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"switch.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "text every attribute as words",
+   "entity": "text.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"mode\":\"value of mode\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"text.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{\"icon\":\"F060E\"},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "text every attribute as numbers",
+   "entity": "text.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"mode\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"text.every\",\"i\":0,\"name\":\"7\",\"o\":{\"icon\":\"F060E\"},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "timer every attribute as words",
+   "entity": "timer.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"timer.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "timer every attribute as numbers",
+   "entity": "timer.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"timer.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "todo every attribute as words",
+   "entity": "todo.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"todo.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "todo every attribute as numbers",
+   "entity": "todo.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"todo.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "update every attribute as words",
+   "entity": "update.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"update.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{\"icon\":\"F03D5\"},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "update every attribute as numbers",
+   "entity": "update.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"update.every\",\"i\":0,\"name\":\"7\",\"o\":{\"icon\":\"F03D5\"},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "vacuum every attribute as words",
+   "entity": "vacuum.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"vacuum.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "vacuum every attribute as numbers",
+   "entity": "vacuum.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"vacuum.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "valve every attribute as words",
+   "entity": "valve.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"valve.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "valve every attribute as numbers",
+   "entity": "valve.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"valve.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "weather every attribute as words",
+   "entity": "weather.every",
+   "state": "on",
+   "every": "words",
+   "message": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"volume_level\":\"value of volume_level\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"weather.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}",
+   "week": "{\"a\":{\"activity_list\":\"value of activity_list\",\"apparent_temperature\":\"value of apparent_temperature\",\"battery_level\":\"value of battery_level\",\"brightness\":\"value of brightness\",\"changed_by\":\"value of changed_by\",\"code_arm_required\":true,\"code_format\":\"value of code_format\",\"color_temp_kelvin\":\"value of color_temp_kelvin\",\"current_activity\":\"value of current_activity\",\"current_humidity\":\"value of current_humidity\",\"current_position\":\"value of current_position\",\"current_temperature\":\"value of current_temperature\",\"current_tilt_position\":\"value of current_tilt_position\",\"device_class\":\"value of device_class\",\"duration\":\"value of duration\",\"effect\":\"value of effect\",\"fan_mode\":\"value of fan_mode\",\"fan_modes\":\"value of fan_modes\",\"fan_speed\":\"value of fan_speed\",\"fan_speed_list\":\"value of fan_speed_list\",\"finishes_at\":\"value of finishes_at\",\"hs_color\":\"value of hs_color\",\"humidity\":\"value of humidity\",\"hvac_action\":\"value of hvac_action\",\"hvac_modes\":\"value of hvac_modes\",\"is_volume_muted\":true,\"max\":\"value of max\",\"max_color_temp_kelvin\":\"value of max_color_temp_kelvin\",\"max_temp\":\"value of max_temp\",\"media_title\":\"value of media_title\",\"min\":\"value of min\",\"min_color_temp_kelvin\":\"value of min_color_temp_kelvin\",\"min_temp\":\"value of min_temp\",\"next_rising\":\"value of next_rising\",\"next_setting\":\"value of next_setting\",\"options\":\"value of options\",\"percentage\":\"value of percentage\",\"precipitation_unit\":\"value of precipitation_unit\",\"pressure\":\"value of pressure\",\"pressure_unit\":\"value of pressure_unit\",\"remaining\":\"value of remaining\",\"step\":\"value of step\",\"supported_color_modes\":\"value of supported_color_modes\",\"supported_features\":\"value of supported_features\",\"swing_mode\":\"value of swing_mode\",\"swing_modes\":\"value of swing_modes\",\"target_temp_high\":\"value of target_temp_high\",\"target_temp_low\":\"value of target_temp_low\",\"target_temp_step\":\"value of target_temp_step\",\"temperature\":\"value of temperature\",\"temperature_unit\":\"value of temperature_unit\",\"unit_of_measurement\":\"value of unit_of_measurement\",\"visibility\":\"value of visibility\",\"visibility_unit\":\"value of visibility_unit\",\"volume_level\":\"value of volume_level\",\"wind_bearing\":\"value of wind_bearing\",\"wind_speed\":\"value of wind_speed\",\"wind_speed_unit\":\"value of wind_speed_unit\"},\"entity\":\"weather.every\",\"i\":0,\"name\":\"value of friendly_name\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  },
+  {
+   "case": "weather every attribute as numbers",
+   "entity": "weather.every",
+   "state": "on",
+   "every": "numbers",
+   "message": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"volume_level\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"weather.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}",
+   "week": "{\"a\":{\"activity_list\":7,\"apparent_temperature\":7,\"battery_level\":7,\"brightness\":7,\"changed_by\":7,\"code_arm_required\":true,\"code_format\":7,\"color_temp_kelvin\":7,\"current_activity\":7,\"current_humidity\":7,\"current_position\":7,\"current_temperature\":7,\"current_tilt_position\":7,\"device_class\":7,\"duration\":7,\"effect\":7,\"fan_mode\":7,\"fan_modes\":7,\"fan_speed\":7,\"fan_speed_list\":7,\"finishes_at\":7,\"hs_color\":7,\"humidity\":7,\"hvac_action\":7,\"hvac_modes\":7,\"is_volume_muted\":true,\"max\":7,\"max_color_temp_kelvin\":7,\"max_temp\":7,\"media_title\":7,\"min\":7,\"min_color_temp_kelvin\":7,\"min_temp\":7,\"next_rising\":7,\"next_setting\":7,\"options\":7,\"percentage\":7,\"precipitation_unit\":7,\"pressure\":7,\"pressure_unit\":7,\"remaining\":7,\"step\":7,\"supported_color_modes\":7,\"supported_features\":7,\"swing_mode\":7,\"swing_modes\":7,\"target_temp_high\":7,\"target_temp_low\":7,\"target_temp_step\":7,\"temperature\":7,\"temperature_unit\":7,\"unit_of_measurement\":7,\"visibility\":7,\"visibility_unit\":7,\"volume_level\":7,\"wind_bearing\":7,\"wind_speed\":7,\"wind_speed_unit\":7},\"entity\":\"weather.every\",\"i\":0,\"name\":\"7\",\"o\":{},\"op\":\"state\",\"state\":\"on\",\"v\":1}"
+  }
+ ]
+}

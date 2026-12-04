@@ -1,0 +1,64 @@
+# Local wired build for the Olimex ESP32-P4-PC and WLK2802MIPI-15P-V2.
+substitutions:
+  FONT_DIR: "../fonts"
+
+packages:
+  core: !include ../packages/core.yaml
+  board: !include ../packages/boards/olimex-p4-pc.yaml
+
+external_components:
+  - source:
+      type: local
+      path: ../components
+    components: [no_touch, smart_display]
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+  reboot_timeout: 0s
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi: !remove
+
+i2c:
+  id: uext_i2c
+  sda: GPIO22
+  scl: GPIO23
+  frequency: 100kHz
+  scan: true
+
+sensor:
+  - id: !remove screen_wifi_signal
+  - platform: bme280_i2c
+    i2c_id: uext_i2c
+    address: 0x77
+    temperature:
+      name: Room temperature
+      id: mod_env_temperature
+    humidity:
+      name: Room humidity
+      id: mod_env_humidity
+    pressure:
+      name: Air pressure
+    update_interval: 30s
+  - platform: ccs811
+    i2c_id: uext_i2c
+    address: 0x5A
+    temperature: mod_env_temperature
+    humidity: mod_env_humidity
+    eco2:
+      name: Estimated CO₂
+    tvoc:
+      name: Total VOCs
+    update_interval: 30s
+
+text_sensor:
+  - id: !remove screen_wifi_info
+  - platform: ethernet_info
+    ip_address:
+      id: wifi_ip
+      name: IP address
+      entity_category: diagnostic

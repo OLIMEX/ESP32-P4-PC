@@ -1,0 +1,95 @@
+# ESP Screens - the compact look: every size of the shared tree for a small screen that includes this file, where
+# the standard look (looks/standard.yaml) would leave too little room: tighter gaps, smaller letters, a lighter top bar.
+#
+# A size is written as it was drawn on a 143 dpi screen (the 2.8-inch CYD) and scaled by the board's own
+# density, DISPLAY_DPI, so a tile, a letter and a key keep their size in millimetres on any glass
+# (docs/RESPONSIVE.md). ESPHome does the sum when it reads the file: `${ (40 * LOOK_SCALE) | round | int }` is
+# 40 px at 143 dpi. The board file can still state any of these names itself, and its value wins; do that
+# only for a size that was measured on the glass, and say so next to it.
+#
+# To change a size on every board that has this look, change the number here. docs/PROFILES.md says how the
+# files of a screen fit together.
+packages:
+  digits: !include shared/digits.yaml
+  grid: !include shared/grid.yaml
+
+substitutions:
+  LOOK: "compact"
+  # The smallest cell ESP Screens may give a screen of this look (looks/shared/grid.yaml): two lines of a tile's text and
+  # a finger's width of name, the least that still reads as a card.
+  GRID_CELL_MIN_W_MM: "15"
+  GRID_CELL_MIN_H_MM: "6.5"
+  LOOK_SCALE: ${ (DISPLAY_DPI | float) / 143 }
+
+  # The page: the strip whose hold opens the settings (the top bar and where the tiles start follow the fonts below)
+  SETTINGS_HOLD_DRIFT_PX: ${ (24 * LOOK_SCALE | float) | round | int }
+  # Spacing (firmware 0.14.0+): the margin to the glass and the gaps between the cards keep their millimetres on
+  # every glass, but never take more pixels than they had (9, 8 and 4 at this look's own density), so no tile gets smaller.
+  GRID_MARGIN: ${ [(9 * LOOK_SCALE | float) | round | int, 9] | min }
+  GRID_GAP_X: ${ [(6 * LOOK_SCALE | float) | round | int, 8] | min }
+  GRID_GAP_Y: ${ [(6 * LOOK_SCALE | float) | round | int, 4] | min }
+
+  # Tiles
+  TILE_RADIUS: ${ (18 * LOOK_SCALE | float) | round | int }    # corner of a tile
+  TILE_PAD: ${ (8 * LOOK_SCALE | float) | round | int }       # inside a tile
+  TILE_ICON_SIZE: ${ (36 * LOOK_SCALE | float) | round | int } # the icon circle
+
+  # The page bar under the tiles: the look's own height, but never more than 7 mm, the least a finger needs
+  # (ui::touch_min, firmware 0.14.0+)
+  PAGE_BAR_H: ${ [(36 * LOOK_SCALE | float) | round | int, ((DISPLAY_DPI | float) * 7 / 25.4) | round | int] | min }
+  PAGE_NUMBER_W: ${ (104 * LOOK_SCALE | float) | round | int }     # the dots in the middle
+
+  # Cards: the round keys and the brightness card
+
+  # The alert (HA action show_alert): its sizes are worked out on the glass (screen_alert::layout, firmware 0.2.103+);
+  # what is left here is how much text it takes, which ESP Screens checks before it sends an alert.
+  ALERT_TITLE_MAX: "48"       # bytes; the label ends one line with an ellipsis
+  ALERT_BUTTON_MAX: "12"      # bytes on the OK button
+  ALERT_SUBTITLE_MAX: "160"   # bytes; wraps over the rows the card has
+
+  # Font sizes (points = pixels); never below 8
+  FONT_HEADLINE_SIZE: ${ [8, (18 * LOOK_SCALE | float) | round | int] | max }     # card titles
+  FONT_WATCH_VALUE_SIZE: ${ [8, (22 * LOOK_SCALE | float) | round | int] | max }
+  FONT_CLOCK_DIGITS_SIZE: ${ [8, (24 * LOOK_SCALE | float) | round | int] | max }
+  FONT_SETPOINT_SIZE: ${ [8, (40 * LOOK_SCALE | float) | round | int] | max }     # the climate card's setpoint
+
+  # Whether a bedside clock's keys have their names under them (looks/shared/digits.yaml works out its digits).
+  BEDSIDE_WITH_NAMES: "0"   # the compact look keeps the keys without names
+  FONT_LABEL_SIZE: ${ [8, (11 * LOOK_SCALE | float) | round | int] | max }        # tile titles
+  WIDE_NAME_FONT: "sublabel_big"  # a tile title with room: the L step, 14 px (firmware 0.17.0; before, a bold 14 of its own)
+  # A tile title in Roboto Medium: bold at 11 px ran its letters into each other on a CYD's glass, and a pixel of
+  # letter spacing cut names short (2026-11-24, rendered both). Medium keeps the width and costs no flash.
+  TILE_NAME_FONT_FILE: "Roboto-500.ttf"
+  FONT_SUBLABEL_SIZE: ${ [8, (11 * LOOK_SCALE | float) | round | int] | max }     # tile values and small text
+  FONT_SUBLABEL_BIG_SIZE: ${ [8, (14 * LOOK_SCALE | float) | round | int] | max } # the top bar and settings rows
+  FONT_ICON_SIZE: ${ [8, (28 * LOOK_SCALE | float) | round | int] | max }         # tile icons
+  FONT_ICON_MINI_SIZE: ${ [8, (18 * LOOK_SCALE | float) | round | int] | max }    # the top bar and card keys
+  FONT_ICON_HOME_SIZE: ${ [8, (25 * LOOK_SCALE | float) | round | int] | max }    # the home key in the top bar
+  # The top bar and where the tiles start, after the sizes they are made of (ESPHome works substitutions out in order):
+  # the bar keeps the tiles' margin from the glass, sides and top (firmware 0.14.0+), and the tiles start BAR_SPACE
+  # below its band.
+  HEADER_INSET: ${GRID_MARGIN}
+  # The bar's band (firmware 0.15.0+): the key, or the name's capitals centred on it with the tails of g, p, y and
+  # commas below them, whichever reaches lower. Roboto's capitals are 0.711 of the font size and its tails 0.21, so
+  # the band follows from the fonts and not from the title on the page (GitHub #90).
+  BAR_BAND: ${ [(((FONT_ICON_HOME_SIZE | int) * 17 / 24) | round | int), (((((FONT_ICON_HOME_SIZE | int) * 17 / 24) | round | int) + 0.711 * (FONT_HEADLINE_SIZE | int)) / 2 + 0.21 * (FONT_HEADLINE_SIZE | int)) | round(0, 'ceil') | int] | max }
+  # The room between the bar and the tiles: one row gap, but never less than 1.5 mm, so a small look keeps a
+  # visible edge under the bar.
+  BAR_SPACE: ${ [GRID_GAP_Y | int, ((DISPLAY_DPI | float) * 1.5 / 25.4) | round | int] | max }
+  SCROLL_Y: ${ (GRID_MARGIN | int) + (BAR_BAND | int) + (BAR_SPACE | int) }
+  FONT_ICON_BIG_SIZE: ${ [8, (40 * LOOK_SCALE | float) | round | int] | max }     # full-page tiles
+  FONT_WATCH_ICON_SIZE: ${ [8, (12 * LOOK_SCALE | float) | round | int] | max }
+  # The icon fonts at 2 bits a pixel (four steps of edge) instead of 4: their bitmaps take half the flash, about 75 KB
+  # on the boards with 4 MB, which all have this look. Compared on the glyphs of the CYD's sizes before (2026-10-12).
+  FONT_ICON_BPP: 2
+  # The starting screen's Tessera lockup: the mosaic mark beside the name, as on the website (firmware 0.3.8+)
+  FONT_BRAND_SIZE: ${ [8, (30 * LOOK_SCALE | float) | round | int] | max }
+  BRAND_MARK_SIZE: ${ [8, (30 * 1.1 * LOOK_SCALE | float) | round | int] | max }
+  LVGL_DEFAULT_FONT: "sublabel_big"   # LVGL's default font: every label names its own, so this only keeps Montserrat out of the build
+  EFFECTS_ROW_FONT: "sublabel_big"    # the effects page's rows
+
+  # The touch test page (a bench build's first page: CALIBRATION_ON_BOOT)
+  TOUCH_TEST_TITLE_FONT: "sublabel"
+  TOUCH_TEST_TITLE_Y: "65"
+  TOUCH_TEST_INSET: "10"          # the corner crosses from the edge
+  TOUCH_TEST_SIZE: "20"           # a cross

@@ -1,0 +1,26 @@
+# Weather. Home Assistant: homeassistant/components/weather.
+# Home Assistant's own facts for it (flags, actions) come from its source: catalogue/_ha.json (tools/read_ha_source.py).
+# docs/CATALOGUE.md says what every key means.
+domain: weather
+shelf: wide                 # the size the library shows it at
+memory: {bytes: 1152, extras: true}
+# Beside every tile's attributes (catalogue/_tile.yaml), to a screen whose hello says weather_week (weather_week.h)
+# alone: what its card's week shows beside the temperature, as Home Assistant's more-info dialog does, the wind's
+# bearing, the air pressure, the visibility and the unit of the rain. An older screen keeps its message as it was.
+attributes:
+  - names: [wind_bearing, pressure, pressure_unit, visibility, visibility_unit, precipitation_unit]
+    screen: {feature: weather_week}
+displays:
+  standard: {}
+  watch: {}
+  # The days ahead, on a card of two columns or more. Features are checked where Home Assistant reports them: an
+  # entity that reports none yet (unavailable) keeps it.
+  forecast:
+    needs: {features: [FORECAST_DAILY]}
+    wide: true
+  # The next hours, for an entity with an hourly forecast: the curve with a time axis where the card is tall enough,
+  # a column per hour on a card of one row. A screen that does not say weather_hours draws the days instead.
+  hourly:
+    needs: {features: [FORECAST_HOURLY]}
+    wide: true
+    screen: {feature: weather_hours, else: forecast}

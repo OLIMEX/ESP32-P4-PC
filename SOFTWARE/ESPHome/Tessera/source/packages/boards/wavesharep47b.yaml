@@ -1,0 +1,127 @@
+# ESP Screens - Waveshare ESP32-P4-WIFI6-Touch-LCD-7B, experimental: a 7-inch 1024 x 600 MIPI-DSI panel (EK79007) with
+# GT911 capacitive touch, on an ESP32-P4 with an ESP32-C6 for Wi-Fi, built for rev3 silicon. Hardware reference:
+# https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-7B
+#
+# Not the ESP32-S3-Touch-LCD-7B (packages/boards/waveshare-esp32s3-7b.yaml), which is an RGB panel behind a CH32V003
+# expander. This board has no expander: its backlight and touch hang on ordinary P4 pins.
+#
+# This file builds for rev3 silicon ("chip revision: v3.x" in the boot log) by default, which is what Waveshare ships
+# now. ESP Screen Manager reads the chip of a board it installs and builds for the revision it finds, so a board with
+# pre-v3 silicon of the same name gets a firmware of its own (docs/CHIP_REVISIONS.md). A community member ran this file
+# on a board with rev3 silicon (picture, touch, brightness, standby and wake); the project has not tried it on one.
+# The speaker (ES8311 and its amplifier) and the two microphones (ES7210) are wired as on the Waveshare P4 86 panel
+# (Waveshare's schematic), so they take its audio: hardware/wavesharep4-audio.yaml, with echo cancellation by default.
+# Experimental: a community member had playback and the microphone working on this board with a configuration of their
+# own; this file's audio has not been tried on one, and the echo cancellation was first built for pre-v3 silicon.
+#
+# A board file is the board's hardware, the facts the shared tree takes from it (its glass and its grid), and the
+# features it has; docs/PROFILES.md says how the files of a screen fit together, docs/ADDING_A_BOARD.md how a board is
+# added. Two entry files include this one: checkout/wavesharep47b.yaml (a build on this computer) and
+# packages/wavesharep47b.yaml (the package a screen builds from over GitHub).
+packages:
+  # The ESP32-P4, its memory, the ESP32-C6 for Wi-Fi and the touch bus, pin for pin the other Waveshare P4 panels'.
+  hardware: !include ../hardware/esp32p4-c6.yaml
+  look: !include ../looks/standard.yaml
+  touch: !include ../features/capacitive-touch.yaml
+  backlight: !include ../features/backlight.yaml
+  camera: !include ../features/camera.yaml
+  self_test: !include ../features/self-test.yaml
+  snapshot: !include ../features/snapshot.yaml
+  # The speaker and the microphones as on the Waveshare P4 86 panel, declared once for the boards wired the same way
+  # (hardware/wavesharep4-audio.yaml): the codecs, the transport, the microphone settings and the amplifier.
+  audio: !include ../hardware/wavesharep4-audio.yaml
+  # The BOOT key, GPIO35, as the standby key: a press puts the screen in standby or wakes it.
+  standby_key: !include ../features/standby-key.yaml
+
+substitutions:
+  # The key of this board file; the firmware reports it so ESP Screens knows what board a screen is.
+  BOARD_ID: "wavesharep47b"
+  # The chip revision this board ships with, the default when the chip has not been read (hardware/esp32p4-core.yaml,
+  # docs/CHIP_REVISIONS.md). The engineering_sample switch and the DSI driver follow from it.
+  CHIP_REVISION: "301"
+  DEVICE_NAME: "wavesharep47b-new"
+  DEVICE_FRIENDLY_NAME: "My Waveshare P4 7B"
+  STANDBY_KEY_PIN: GPIO35                        # the standby key (features/standby-key.yaml)
+
+  # The glass: the panel's own pixels and its density, 1187 diagonal pixels over 7 inches. The panel is 1024 x 600
+  # itself, so it lies down without a turn.
+  PANEL_W: "1024"
+  PANEL_H: "600"
+  DISPLAY_DPI: "169.548"
+  # The tile grid: columns and rows of cells lying down, and standing up.
+  GRID_COLS: "4"
+  GRID_ROWS: "4"
+  GRID_COLS_PORTRAIT: "2"
+  GRID_ROWS_PORTRAIT: "7"
+  # The GT911's axes lie mirrored against this panel's pixels: without this a tap in the bottom-right corner lands on
+  # the top-left tile. Waveshare's own BSP compensates the same way (touch_flags mirror_x and mirror_y).
+  TOUCH_MIRROR_X: "true"
+  TOUCH_MIRROR_Y: "true"
+  # More tiles and pages than the 64 and eight of a board without PSRAM (firmware 0.34.0+): an ESP32-P4 has the PSRAM and
+  # the memory inside the chip for them, and the memory budget (tile_memory.h) says how many of them a layout really takes.
+  SCREEN_MAX_TILES: "256"
+  SCREEN_MAX_PAGES: "16"
+  SCREEN_MAX_BAR_ITEMS: "12"                    # a wider top bar where the glass has the width for it
+  LVGL_BUFFER_SIZE: "50%"                        # LVGL's draw buffer as a share of the screen, in PSRAM
+
+  # Hardware a screen's own YAML may change (docs/EASY_SETUP.md, "Hardware-specific YAML overrides")
+  # The backlight's PWM. Waveshare's BSP drives the pin at 5 kHz; 1 kHz is what the community configurations that ran
+  # on this board used, and what it dimmed with.
+  BACKLIGHT_FREQUENCY: "1000Hz"
+
+# ============================================================
+# No need to edit below this line.
+# ============================================================
+
+esphome:
+  # This board asks for more ESPHome than the packages' own min_version (packages/core.yaml), as every ESP32-P4 board
+  # does. A board file's min_version wins over the core's.
+  # 2026.9.1 and not 2026.9.0, as on every ESP32-P4 board: ESPHome's mipi_dsi before it stops a chip of revision 3
+  # while the display starts, and a board of any P4 model may carry that silicon (docs/CHIP_REVISIONS.md).
+  min_version: 2026.9.1
+
+esp32:
+  flash_size: 32MB
+  framework:
+    advanced:
+      # ESPHome asks for this ESP-IDF option for update slots on more than 16 MB of flash.
+      enable_idf_experimental_features: true
+
+# The board flashes and logs over the chip's own USB ("USB OTG", the port macOS shows as a `usbmodem` device). Its other
+# USB-C port, "USB TO UART", is behind a bridge chip; a screen flashed over that one wants `hardware_uart: UART0`.
+logger:
+  tx_buffer_size: 2048
+  hardware_uart: USB_SERIAL_JTAG
+
+# ESPHome's own gt911 platform. The touch interrupt ends at a test point, so the panel is polled; the GT911 reports the
+# panel's own pixels, with no resistive calibration.
+touchscreen:
+  - platform: gt911
+    id: ts_touch
+    i2c_id: touch_bus
+    display: my_display
+    reset_pin: GPIO23
+    update_interval: 20ms
+
+# The backlight, an inverted PWM pin (features/backlight.yaml makes it the light), as Waveshare's BSP dims it.
+# zero_means_zero keeps a dark standby dark.
+output:
+  - platform: ledc
+    id: gpio_backlight_pwm
+    pin: GPIO32
+    frequency: ${BACKLIGHT_FREQUENCY}
+    inverted: true
+    zero_means_zero: true
+
+# ESPHome's panel model drives the EK79007 at 1024 x 600 with its init sequence and timings; the reset is GPIO33.
+# ESPHome's driver before 2026.9.1 sets a fixed clock that aborts on this board's rev3 silicon while the display starts
+# (GitHub #52), which is why this file asks for that ESPHome.
+display:
+  - platform: mipi_dsi
+    id: my_display
+    model: WAVESHARE-ESP32-P4-WIFI6-TOUCH-LCD-7B
+    dimensions: {width: 1024, height: 600}
+    lanes: 2
+    reset_pin: GPIO33
+    update_interval: never
+    auto_clear_enabled: false

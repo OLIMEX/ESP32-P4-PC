@@ -1,0 +1,328 @@
+diff --git a/checkout/olimex-p4-pc-demo.yaml b/checkout/olimex-p4-pc-demo.yaml
+new file mode 100644
+index 0000000000000000000000000000000000000000..53d04765cb01f9d13a7222af9bbb34a2ce2663b1
+--- /dev/null
++++ b/checkout/olimex-p4-pc-demo.yaml
+@@ -0,0 +1,58 @@
++# Local wired build for the Olimex ESP32-P4-PC and WLK2802MIPI-15P-V2.
++substitutions:
++  FONT_DIR: "../fonts"
++
++packages:
++  core: !include ../packages/core.yaml
++  board: !include ../packages/boards/olimex-p4-pc.yaml
++
++external_components:
++  - source:
++      type: local
++      path: ../components
++    components: [no_touch, smart_display]
++
++api:
++  reboot_timeout: 0s
++
++wifi: !remove
++
++i2c:
++  id: uext_i2c
++  sda: GPIO22
++  scl: GPIO23
++  frequency: 100kHz
++  scan: true
++
++sensor:
++  - id: !remove screen_wifi_signal
++  - platform: bme280_i2c
++    i2c_id: uext_i2c
++    address: 0x77
++    temperature:
++      name: Room temperature
++      id: mod_env_temperature
++    humidity:
++      name: Room humidity
++      id: mod_env_humidity
++    pressure:
++      name: Air pressure
++    update_interval: 30s
++  - platform: ccs811
++    i2c_id: uext_i2c
++    address: 0x5A
++    temperature: mod_env_temperature
++    humidity: mod_env_humidity
++    eco2:
++      name: Estimated CO₂
++    tvoc:
++      name: Total VOCs
++    update_interval: 30s
++
++text_sensor:
++  - id: !remove screen_wifi_info
++  - platform: ethernet_info
++    ip_address:
++      id: wifi_ip
++      name: IP address
++      entity_category: diagnostic
+diff --git a/checkout/olimex-p4-pc.yaml b/checkout/olimex-p4-pc.yaml
+new file mode 100644
+index 0000000000000000000000000000000000000000..8b096198e7d6b44119c10d9e7cdbabd4b7f9e0c7
+--- /dev/null
++++ b/checkout/olimex-p4-pc.yaml
+@@ -0,0 +1,64 @@
++# Local wired build for the Olimex ESP32-P4-PC and WLK2802MIPI-15P-V2.
++substitutions:
++  FONT_DIR: "../fonts"
++
++packages:
++  core: !include ../packages/core.yaml
++  board: !include ../packages/boards/olimex-p4-pc.yaml
++
++external_components:
++  - source:
++      type: local
++      path: ../components
++    components: [no_touch, smart_display]
++
++api:
++  encryption:
++    key: !secret api_encryption_key
++  reboot_timeout: 0s
++
++ota:
++  - platform: esphome
++    password: !secret ota_password
++
++wifi: !remove
++
++i2c:
++  id: uext_i2c
++  sda: GPIO22
++  scl: GPIO23
++  frequency: 100kHz
++  scan: true
++
++sensor:
++  - id: !remove screen_wifi_signal
++  - platform: bme280_i2c
++    i2c_id: uext_i2c
++    address: 0x77
++    temperature:
++      name: Room temperature
++      id: mod_env_temperature
++    humidity:
++      name: Room humidity
++      id: mod_env_humidity
++    pressure:
++      name: Air pressure
++    update_interval: 30s
++  - platform: ccs811
++    i2c_id: uext_i2c
++    address: 0x5A
++    temperature: mod_env_temperature
++    humidity: mod_env_humidity
++    eco2:
++      name: Estimated CO₂
++    tvoc:
++      name: Total VOCs
++    update_interval: 30s
++
++text_sensor:
++  - id: !remove screen_wifi_info
++  - platform: ethernet_info
++    ip_address:
++      id: wifi_ip
++      name: IP address
++      entity_category: diagnostic
+diff --git a/packages/boards/olimex-p4-pc.yaml b/packages/boards/olimex-p4-pc.yaml
+new file mode 100644
+index 0000000000000000000000000000000000000000..823478dfe2f86e3a51b51e47495f89136cefc7ee
+--- /dev/null
++++ b/packages/boards/olimex-p4-pc.yaml
+@@ -0,0 +1,125 @@
++# Olimex ESP32-P4-PC with the 2.8-inch WLK2802MIPI-15P-V2 on DSI1.
++packages:
++  hardware: !include ../hardware/esp32p4-core.yaml
++  look: !include ../looks/compact.yaml
++  touch: !include ../features/no-touch.yaml
++  fixed_backlight: !include ../features/backlight-always-on.yaml
++  camera: !include ../features/camera.yaml
++  self_test: !include ../features/self-test.yaml
++
++substitutions:
++  BOARD_ID: olimex-p4-pc
++  DEVICE_NAME: olimex-p4-pc
++  DEVICE_FRIENDLY_NAME: Olimex P4-PC
++  CHIP_REVISION: "103"
++  PANEL_W: "480"
++  PANEL_H: "640"
++  DISPLAY_DPI: "285.714"
++  ROTATION_LANDSCAPE: "90"
++  GRID_COLS: "2"
++  GRID_ROWS: "2"
++  GRID_COLS_PORTRAIT: "1"
++  GRID_ROWS_PORTRAIT: "3"
++  LVGL_BUFFER_SIZE: "50%"
++  TOUCH_CONTROLLER: ""
++  SET_BACKLIGHT: ""
++  BOOT_BACKLIGHT: ""
++  OTA_BACKLIGHT: ""
++  BACKLIGHT_DIMMABLE: "false"
++
++esphome:
++  min_version: 2026.9.1
++  includes:
++    - ../hardware/olimex-p4-pc-rgb888.h
++  build_flags:
++    - -Wl,--wrap=esp_lcd_panel_draw_bitmap
++
++esp32:
++  flash_size: 16MB
++
++logger:
++  hardware_uart: USB_SERIAL_JTAG
++
++esp_ldo:
++  - channel: 3
++    voltage: 2.5V
++
++ethernet:
++  type: IP101
++  mdc_pin: GPIO31
++  mdio_pin: GPIO52
++  power_pin: GPIO51
++  phy_addr: 1
++  clk:
++    pin: GPIO50
++    mode: CLK_EXT_IN
++
++display:
++  - platform: mipi_dsi
++    id: my_display
++    model: CUSTOM
++    dimensions:
++      width: ${PANEL_W}
++      height: ${PANEL_H}
++    lanes: 1
++    lane_bit_rate: 500Mbps
++    pclk_frequency: 16MHz
++    hsync_pulse_width: 4
++    hsync_back_porch: 20
++    hsync_front_porch: 10
++    vsync_pulse_width: 4
++    vsync_back_porch: 14
++    vsync_front_porch: 8
++    pixel_mode: 24bit
++    color_depth: 24
++    # Match the Olimex diagnostic's ST7701S MADCTL RGB order (0x00).
++    color_order: RGB
++    # ST7701S vendor sequence from the Olimex V2 Arduino diagnostic.
++    init_sequence:
++      - [0x01]
++      - delay 120ms
++      - [0x3A, 0x77]
++      - [0xFF, 0x77, 0x01, 0x00, 0x00, 0x13]
++      - [0xEF, 0x08]
++      - [0xFF, 0x77, 0x01, 0x00, 0x00, 0x10]
++      - [0xC0, 0x4f, 0x00]
++      - [0xC1, 0x10, 0x0c]
++      - [0xC2, 0x07, 0x14]
++      - [0xCC, 0x10]
++      - [0xB0, 0x0a, 0x18, 0x1e, 0x12, 0x16, 0x0c, 0x0e, 0x0d, 0x0c, 0x29, 0x06, 0x14, 0x13, 0x29, 0x33, 0x1c]
++      - [0xB1, 0x0a, 0x19, 0x21, 0x0a, 0x0c, 0x00, 0x0c, 0x03, 0x03, 0x23, 0x01, 0x0e, 0x0c, 0x27, 0x2b, 0x1c]
++      - [0xFF, 0x77, 0x01, 0x00, 0x00, 0x11]
++      - [0xB0, 0x5d]
++      - [0xB1, 0x61]
++      - [0xB2, 0x84]
++      - [0xB3, 0x80]
++      - [0xB5, 0x4d]
++      - [0xB7, 0x85]
++      - [0xB8, 0x20]
++      - [0xC1, 0x78]
++      - [0xC2, 0x78]
++      - [0xD0, 0x88]
++      - [0xE0, 0x00, 0x00, 0x02]
++      - [0xE1, 0x06, 0xa0, 0x08, 0xa0, 0x05, 0xa0, 0x07, 0xa0, 0x00, 0x44, 0x44]
++      - [0xE2, 0x20, 0x20, 0x44, 0x44, 0x96, 0xa0, 0x00, 0x00, 0x96, 0xa0, 0x00, 0x00]
++      - [0xE3, 0x00, 0x00, 0x22, 0x22]
++      - [0xE4, 0x44, 0x44]
++      - [0xE5, 0x0d, 0x91, 0xa0, 0xa0, 0x0f, 0x93, 0xa0, 0xa0, 0x09, 0x8d, 0xa0, 0xa0, 0x0b, 0x8f, 0xa0, 0xa0]
++      - [0xE6, 0x00, 0x00, 0x22, 0x22]
++      - [0xE7, 0x44, 0x44]
++      - [0xE8, 0x0c, 0x90, 0xa0, 0xa0, 0x0e, 0x92, 0xa0, 0xa0, 0x08, 0x8c, 0xa0, 0xa0, 0x0a, 0x8e, 0xa0, 0xa0]
++      - [0xE9, 0x36, 0x00]
++      - [0xEB, 0x00, 0x01, 0xe4, 0xe4, 0x44, 0x88, 0x40]
++      - [0xED, 0xff, 0x45, 0x67, 0xfa, 0x01, 0x2b, 0xcf, 0xff, 0xff, 0xfc, 0xb2, 0x10, 0xaf, 0x76, 0x54, 0xff]
++      - [0xEF, 0x10, 0x0d, 0x04, 0x08, 0x3f, 0x1f]
++      - [0xFF, 0x77, 0x01, 0x00, 0x00, 0x00]
++      - [0x11]
++      - delay 120ms
++      - [0x29]
++    update_interval: never
++    auto_clear_enabled: false
++
++touchscreen:
++  - platform: no_touch
++    id: ts_touch
++    display: my_display
+diff --git a/packages/core.yaml b/packages/core.yaml
+index 74c1cdc3c0c994afe80effc62f4c506b564e64e8..efc4227939544781e33d707897b4817b38762d27 100644
+--- a/packages/core.yaml
++++ b/packages/core.yaml
+@@ -1810,6 +1810,7 @@ sensor:
+         return 0;
+       #endif
+   - platform: wifi_signal
++    id: screen_wifi_signal
+     name: "Wifi Signal"
+     update_interval: 600s
+ 
+@@ -1903,6 +1904,7 @@ text_sensor:
+     lambda: 'return {"${DEVICE_NAME}"};'
+     update_interval: 60s
+   - platform: wifi_info
++    id: screen_wifi_info
+     ip_address:
+       # `id` so the settings page on the screen can show the same address (0.2.44+).
+       id: wifi_ip
+diff --git a/packages/hardware/olimex-p4-pc-rgb888.h b/packages/hardware/olimex-p4-pc-rgb888.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..9f1515c1b465dcfc90b838dc10fa1711fec63b72
+--- /dev/null
++++ b/packages/hardware/olimex-p4-pc-rgb888.h
+@@ -0,0 +1,37 @@
++#pragma once
++
++#include <cstddef>
++#include <cstdint>
++#include <esp_heap_caps.h>
++#include <esp_lcd_panel_ops.h>
++
++extern "C" esp_err_t __real_esp_lcd_panel_draw_bitmap(esp_lcd_panel_handle_t panel, int x_start, int y_start,
++                                                      int x_end, int y_end, const void *color_data);
++
++extern "C" esp_err_t __wrap_esp_lcd_panel_draw_bitmap(esp_lcd_panel_handle_t panel, int x_start, int y_start,
++                                                      int x_end, int y_end, const void *color_data) {
++  if (color_data == nullptr || x_end <= x_start || y_end <= y_start) return ESP_ERR_INVALID_ARG;
++  const size_t bytes = static_cast<size_t>(x_end - x_start) * (y_end - y_start) * 3;
++  // This bench profile has one RGB888 panel. ESPHome waits for the transfer
++  // callback before drawing the next rectangle, so the staging buffer is reusable.
++  static uint8_t *staging = nullptr;
++  static size_t capacity = 0;
++  if (bytes > capacity) {
++    auto *next = static_cast<uint8_t *>(heap_caps_aligned_alloc(64, (bytes + 63) & ~size_t{63},
++                                                              MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
++    // Let ESPHome finish its draw transaction even if staging allocation fails.
++    if (next == nullptr) return __real_esp_lcd_panel_draw_bitmap(panel, x_start, y_start, x_end, y_end, color_data);
++    heap_caps_free(staging);
++    staging = next;
++    capacity = (bytes + 63) & ~size_t{63};
++  }
++  const auto *source = static_cast<const uint8_t *>(color_data);
++  // The LCD photo maps (R,G,B) to (B,R,G). Compensate at the RGB888 transfer
++  // boundary so Tessera and the editor continue using the same palette.
++  for (size_t i = 0; i < bytes; i += 3) {
++    staging[i] = source[i + 2];
++    staging[i + 1] = source[i];
++    staging[i + 2] = source[i + 1];
++  }
++  return __real_esp_lcd_panel_draw_bitmap(panel, x_start, y_start, x_end, y_end, staging);
++}

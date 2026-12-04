@@ -1,0 +1,37 @@
+# ESP Screens - the chip sleeps while the screen rests, for a board that runs on a battery (docs/BATTERY.md, "A
+# screen that rests").
+#
+# A screen at rest (standby in the dark, or a glass of e-paper that keeps its picture) already pauses what runs for
+# nobody: the radio dozes between the router's beacons, and a lit glass stops drawing (screen_power.h). On a battery
+# the chip is what is left, awake at full speed with nothing to do. This file lets it sleep between the things it
+# has to do, a beacon, a reading of a sensor, a print of a paper glass: ESP-IDF's automatic light sleep, through
+# ESPHome's own power management. Wi-Fi and Home Assistant stay connected, a key or a finger wakes the chip at
+# once, and what Home Assistant sends still arrives.
+#
+# When the chip may sleep is screen_power.h's to say, as it says when the radio dozes; how is chip_sleep.h, a lock
+# that keeps the chip awake at full speed, held from the start. So a screen that is awake behaves as on a board
+# without this file.
+#
+# A board includes this file and nothing else; it needs no pin. Not for a board whose log or flashing runs over the
+# chip's own USB (USB Serial/JTAG): the chip drops that connection when it sleeps.
+substitutions:
+  # How often ESPHome's loop comes round while the screen rests, in ms (16 while it is awake).
+  BATTERY_REST_LOOP_MS: "200"
+  BOOT_SLEEPS_AT_REST: |-
+    chip_sleep::allow(false);
+    screen_power::long_doze = true;
+    screen_power::sleepy = [](bool on) {
+      // ESPHome's own loop comes round less often while the chip may sleep: every round is a wake. What must be
+      // heard at once (a key, the touch panel, a message of Home Assistant) wakes the loop by itself.
+      static const uint32_t awake_ms = App.get_loop_interval();
+      App.set_loop_interval(on ? ${BATTERY_REST_LOOP_MS} : awake_ms);
+      chip_sleep::allow(on);
+      ESP_LOGI("power", on ? "the chip may sleep" : "the chip stays awake");
+    };
+
+# The lowest clock is the crystal's own 40 MHz, a frequency every bus of the chip keeps its timing at.
+power_management:
+  - platform: esp32_power_management
+    enable_light_sleep: true
+    max_frequency: 240MHz
+    min_frequency: 40MHz

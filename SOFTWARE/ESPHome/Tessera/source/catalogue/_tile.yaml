@@ -1,0 +1,29 @@
+# What every tile has, whatever it shows. The files beside this one, one per entity type, add what that type can do.
+# docs/CATALOGUE.md says what every key means.
+
+# What a tap does. `toggle` only where Home Assistant lists <domain>.toggle for the entity (a type may name other
+# actions under `toggle:`), `action` an action Home Assistant lists for it; a type adds its own under `taps:`.
+taps: [auto, detail, toggle, none, action]
+# The sizes a tile has by name; every other rectangle smaller than the grid is a span ("3x2"), which a screen names in
+# its hello (tile_sizes) when its grid takes it.
+sizes: [single, wide, tall, square, full]
+# The hours of history a graph shows.
+history_hours: [1, 6, 24]
+# What a tile's own choices add to what its type keeps in the memory inside the screen's chip (docs/TILE_MEMORY.md): a tap
+# that runs an action of its own keeps that action, and a second line set to one of its values keeps that value; each of
+# them also keeps a block of extras on a tile whose type keeps none. And what the pages around the tiles keep: a page (its
+# title), an item of its top bar that shows an entity (its text), and a section of a page on a screen that draws sections
+# (its place in the page's list and the drawn one, 60 and 20 bytes on a 32-bit chip, and its title and summary of up to 48
+# bytes each; its LVGL objects, about 1 KB, are in PSRAM). module_sections.h holds the price to those sizes when it builds.
+memory: {action: 256, line: 96, page: 48, bar_text: 48, section: 224}
+# The attributes of its Home Assistant entity every tile sends the screen, where the entity has them; a type's file adds
+# its own (`attributes`). Any other attribute stays in the add-on: the screen has no use for it (core.state_message).
+attributes: [
+  brightness, percentage, current_position, current_tilt_position, current_temperature, temperature,
+  target_temp_low, target_temp_high, current_humidity, min_temp, max_temp, target_temp_step, supported_color_modes,
+  hvac_modes, hvac_action, hs_color, color_temp_kelvin, min_color_temp_kelvin, max_color_temp_kelvin,
+  fan_speed_list, unit_of_measurement, battery_level, fan_speed, volume_level, is_volume_muted, media_title,
+  options, min, max, step, temperature_unit, supported_features, device_class, next_rising, next_setting,
+  finishes_at, duration, remaining, humidity, wind_speed, wind_speed_unit, apparent_temperature, fan_modes,
+  swing_modes, fan_mode, swing_mode, effect, code_format, code_arm_required, changed_by, activity_list,
+  current_activity]

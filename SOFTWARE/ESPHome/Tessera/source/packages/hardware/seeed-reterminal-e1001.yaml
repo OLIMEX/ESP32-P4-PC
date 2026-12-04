@@ -1,0 +1,100 @@
+# ESP Screens - the hardware of the Seeed Studio reTerminal E1001 (packages/boards/seeed-reterminal-e1001.yaml names it
+# with its sizes and features): the chip, its flash and PSRAM, the buses, the panel, the touch panel that is not there,
+# the battery's enable line and the air sensor. docs/RETERMINAL_E1001.md has the pins and where they come from.
+esphome:
+  # The paper glass asks the panel for a whole refresh between partial ones (request_full_update), which ESPHome has
+  # from 2026.11.0. A board's min_version wins over the core's.
+  min_version: 2026.11.0
+
+esp32:
+  board: esp32-s3-devkitc-1
+  variant: esp32s3
+  flash_size: 32MB
+  cpu_frequency: 240MHz
+  framework:
+    advanced:
+      # ESPHome asks for this ESP-IDF option for update slots on more than 16 MB of flash.
+      enable_idf_experimental_features: true
+
+psram:
+  mode: octal
+  speed: 80MHz
+
+# The log goes out over the board's USB bridge (a CH340K on UART0), which is also how it is flashed. The ESP32-S3's
+# own USB would take GPIO19 and GPIO20, the board's I2C bus.
+logger:
+  hardware_uart: UART0
+
+# The panel's bus, shared with the microSD slot.
+spi:
+  clk_pin: GPIO7
+  mosi_pin: GPIO9
+  miso_pin: GPIO8
+
+# The bus the air sensor and the clock share. There is no touch panel on it, but it keeps the name every board's bus has
+# (docs/PROFILES.md, "What an override may rely on"), so a plugin with a chip on the board's bus finds it here too.
+i2c:
+  - id: touch_bus
+    sda: GPIO19
+    scl: GPIO20
+    frequency: 400kHz
+
+switch:
+  # The battery's voltage reaches its pin only while this line is high.
+  - platform: gpio
+    id: board_battery_enable
+    pin: GPIO21
+    restore_mode: ALWAYS_ON
+    setup_priority: 1100
+    internal: true
+
+# No touch panel (features/no-touch.yaml).
+touchscreen:
+  - platform: no_touch
+    id: ts_touch
+    display: my_display
+
+# The panel, under two drivers on the same pins (CS GPIO10, DC GPIO11, reset GPIO12, busy GPIO13; each pin says
+# that it is used twice), of which the paper glass draws on and updates one at a time (docs/PAPER.md, "Four greys"):
+#
+# - paper_panel is ESPHome's own Seeed-reTerminal-E1001, black and white, with its fast whole refresh and its partial
+#   one (full_update_every 255: the paper glass asks for the whole ones). The glass prints with it until Greys is on.
+# - paper_grey_panel is the same model with a driver of four greys from the paper glass
+#   (components/paper_glass/gray4.py): a waveform of greys with no partial form, so every refresh is a whole one of
+#   seconds (full_update_every 1).
+#
+# Each driver resets the panel and sends its whole setup at the start of every update, so neither leans on what the
+# other left in the controller, and the first print after a change of driver is a whole one (paper_glass.cpp).
+display:
+  - platform: epaper_spi
+    id: paper_panel
+    model: Seeed-reTerminal-E1001
+    full_update_every: 255
+    update_interval: never
+    cs_pin: {number: GPIO10, allow_other_uses: true}
+    dc_pin: {number: GPIO11, allow_other_uses: true}
+    reset_pin: {number: GPIO12, allow_other_uses: true}
+    busy_pin: {number: GPIO13, inverted: true, mode: {input: true, pullup: true}, allow_other_uses: true}
+  - platform: epaper_spi
+    id: paper_grey_panel
+    model: seeed-reterminal-e1001-gray4
+    full_update_every: 1
+    update_interval: never
+    cs_pin: {number: GPIO10, allow_other_uses: true}
+    dc_pin: {number: GPIO11, allow_other_uses: true}
+    reset_pin: {number: GPIO12, allow_other_uses: true}
+    busy_pin: {number: GPIO13, inverted: true, mode: {input: true, pullup: true}, allow_other_uses: true}
+  # The paper glass (features/paper.yaml) is told the driver of the greys.
+  - id: !extend my_display
+    grey_panel: paper_grey_panel
+
+sensor:
+  # The air around the board.
+  - platform: sht4x
+    i2c_id: touch_bus
+    address: 0x44
+    update_interval: 60s
+    temperature:
+      name: "Temperature"
+    humidity:
+      name: "Humidity"

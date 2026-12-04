@@ -1,0 +1,167 @@
+# The release checks of docs/RELEASING.md (app 0.2.78). Both jobs run tools/check.sh, the same script a release runs on
+# a laptop, so CI and a local run can't drift apart. The renders (tools/check.sh --render) run by hand only; the
+# browser's firmware preview is rebuilt by preview.yml. main is what every user gets and dev is where the work goes
+# (docs/RELEASING.md, "Two branches"): a push to dev starts nothing here, the work there is proven on the bench boards,
+# and the release runs this by hand on its commit (tools/release.py ci), every board on both ESPHome versions.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main, dev]
+  schedule:
+    - cron: "0 2 * * *"      # every board, every night, on main: what every screen builds today
+  workflow_dispatch:          # every board, by hand and for a release (tools/release.py ci)
+
+permissions:
+  contents: read
+  actions: read               # .github/actions/last-green reads which earlier runs succeeded
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    # The Python tests alone take about 16 minutes since the layout audit covers every card on every board shape (963 s
+    # on a desktop at 0.4.88), so 20 minutes stopped every run from 10-12 on, and with it the firmware builds.
+    timeout-minutes: 120
+    steps:
+      # The whole history: the firmware number check compares with the commit before this push, or the pull request's
+      # base (CHECK_BASE below, docs/BOARD_RELEASES.md).
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/last-green
+        id: base
+        with:
+          job: checks
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      # What the add-on image adds to ESPHome's (screen_manager/Dockerfile), Pillow for the camera tests (ESPHome
+      # brings it in the image), fontTools for tools/generate_icons.py, and jinja2 for tools/profiles.py, which works
+      # out the sizes a look computes the way ESPHome does (ESPHome brings it too). And the add-on's ESPHome itself:
+      # tools/generate_icons.py and tests/test_icon_glyphs.py ask its font component (and the FreeType it brings) for
+      # the box it builds around each icon, which another ESPHome builds a pixel apart (docs/ICONS.md).
+      - name: Python packages
+        run: |
+          esphome=$(sed -n 's|^FROM ghcr.io/esphome/esphome:||p' screen_manager/Dockerfile)
+          python -m pip install 'aiohttp>=3.12,<4' PyYAML Pillow fonttools jinja2 noiseprotocol "esphome==$esphome"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: clang
+        uses: ./.github/actions/apt-install
+        timeout-minutes: 20
+        with: { command: "clang++ --version", packages: clang }
+      - name: tools/check.sh
+        run: bash tools/check.sh
+        env:
+          PYTHON: python
+          CXX: clang++
+          # Without a green commit to compare with, the commit before the push: an empty CHECK_BASE would compare
+          # main with itself and check nothing (the firmware job builds everything instead).
+          CHECK_BASE: ${{ steps.base.outputs.base || github.event.before }}
+          # The branch the commit is on, or that a pull request goes to. On main every commit is a release, so a firmware
+          # change without its number fails against CHECK_BASE; on dev the numbers are set at the release, so it is held
+          # against main there and fails only once the app's version went up (tools/check.sh, firmware_numbers_raised).
+          CHECK_BRANCH: ${{ github.base_ref || github.ref_name }}
+
+  firmware:
+    name: firmware (${{ matrix.esphome }})
+    needs: checks
+    runs-on: ubuntu-latest
+    # Nine boards since 0.3.6: the add-on's ESPHome builds took just under 30 minutes and ran past it on a slow runner.
+    # A build without its build folder (a source file added or removed) took 40 minutes for min_version on 09-26.
+    # Twenty-one boards without a cache take about four minutes each: the add-on's ESPHome ran past 60 minutes at 0.4.84.
+    # 31 boards without a cache take about 2.7 hours (release 0.4.91, 2026-10-30: 23 in two hours, the eight new boards
+    # never reached); a cancelled job keeps no cache, so the next run starts cold too.
+    # 32 boards and a plugin build took 3 h 43 min for the add-on's ESPHome on 2026-11-18 and ran past 4 hours on
+    # 2026-11-19 (release 0.4.99, waveshare43c never reached): GitHub's own limit for a job.
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        # The ESPHome the add-on ships, the oldest one the packages promise (`min_version` in packages/core.yaml), and
+        # the newest release, which ESPHome Device Builder installs by itself: every screen builds from main with
+        # whichever its owner has (docs/RELEASING.md, "ESPHome versions"). The newest is a warning, not a gate: a
+        # change of ESPHome's own (an internal that went away, 2026.10) is fixed in the next release, not by holding it.
+        esphome: [add-on, min_version, latest]
+        include:
+          - esphome: latest
+            warn_only: true
+    continue-on-error: ${{ matrix.warn_only || false }}
+    steps:
+      # The whole history, so the build can compare with the last commit it built (--affected below).
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/last-green
+        id: base
+        with:
+          job: firmware (${{ matrix.esphome }})
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: ESPHome version
+        id: esphome
+        env:
+          GH_TOKEN: ${{ github.token }}  # the newest release's tag comes from gh
+        run: |
+          if [ "${{ matrix.esphome }}" = add-on ]; then
+            version=$(sed -n 's|^FROM ghcr.io/esphome/esphome:||p' screen_manager/Dockerfile)
+          elif [ "${{ matrix.esphome }}" = latest ]; then
+            version=$(gh release view --repo esphome/esphome --json tagName --jq .tagName)
+          else
+            version=$(sed -n 's/^  min_version: //p' packages/core.yaml)
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: ESPHome
+        run: python -m pip install "esphome==${{ steps.esphome.outputs.version }}"
+      # ESPHome 2026.7+ builds with ESP-IDF itself and reuses what it compiled before when ccache is on the PATH.
+      - name: ccache
+        uses: ./.github/actions/apt-install
+        timeout-minutes: 20
+        with: { command: "ccache --version", packages: ccache }
+      # ESP-IDF, its tools and ccache's cache (ESPHome 2026.7+ keeps them in ~/.cache/esphome) and PlatformIO's
+      # toolchains (ESPHome before 2026.7): any older copy of the same ESPHome will do.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/esphome
+            ~/.platformio
+          key: firmware-tools-${{ runner.os }}-esphome-${{ steps.esphome.outputs.version }}-${{ hashFiles('checkout/cyd.yaml', 'checkout/guition.yaml', 'packages/**', 'components/**') }}
+          restore-keys: |
+            firmware-tools-${{ runner.os }}-esphome-${{ steps.esphome.outputs.version }}-
+      # The names of the files the builds compile. Before 2026.7 ESPHome builds through PlatformIO, which lists a
+      # build's sources once: a build folder from before a .cpp was added links without it (undefined reference).
+      - name: Source files
+        id: sources
+        run: echo "hash=$(git ls-files checkout packages components | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+      # The check builds (tools/check.sh builds under .esphome/check), reused only while the same files exist.
+      - uses: actions/cache@v4
+        with:
+          path: .esphome/check
+          key: firmware-build-${{ runner.os }}-esphome-${{ steps.esphome.outputs.version }}-${{ steps.sources.outputs.hash }}-${{ hashFiles('checkout/cyd.yaml', 'checkout/guition.yaml', 'packages/**', 'components/**') }}
+          restore-keys: |
+            firmware-build-${{ runner.os }}-esphome-${{ steps.esphome.outputs.version }}-${{ steps.sources.outputs.hash }}-
+      # Only the boards that can have changed since the last commit this same build succeeded on
+      # (tools/affected_boards.py --build-keys, docs/BOARD_RELEASES.md): a cancelled or failed run's commits are
+      # included. Every board at night, by hand, or without such a commit.
+      - name: tools/check.sh --firmware
+        run: |
+          if [ "${{ github.event_name }}" = schedule ] || [ "${{ github.event_name }}" = workflow_dispatch ] \
+             || [ -z "$BASE" ]; then
+            bash tools/check.sh --firmware
+          else
+            CHECK_BASE="$BASE" bash tools/check.sh --firmware --affected
+          fi
+        env:
+          PYTHON: python
+          BASE: ${{ steps.base.outputs.base }}

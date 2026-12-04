@@ -1,0 +1,50 @@
+# Cover (blind, curtain, garage door). Home Assistant: homeassistant/components/cover.
+# Home Assistant's own facts for it (flags, actions) come from its source: catalogue/_ha.json (tools/read_ha_source.py).
+# docs/CATALOGUE.md says what every key means.
+domain: cover
+shelf: wide                 # the size the library shows it at
+memory: {bytes: 96, extras: true}
+# Beside every tile's attributes (catalogue/_tile.yaml): whether Home Assistant only assumes its state, for its open and
+# close as Home Assistant's dialog has them (firmware 0.57.0).
+attributes: [assumed_state]
+displays:
+  standard: {}
+  watch: {}
+# `room`: a screen that says cover_rows (firmware 0.57.0) lays a cover's controls out by the room its card has
+# (cover_tile.h): the slats on a card one row high, and a control on a card of one cell, where they fit.
+# A tile that grows suggests the richest set it has room for (docs/CATALOGUE.md, "A tile that grows"): a blind's
+# position and slats, else its keys and slats, where the card has room for them.
+grow: [position_tilt, buttons_tilt]
+controls:
+  buttons:
+    needs: {actions: [cover.open_cover, cover.close_cover, cover.stop_cover]}
+    room: {feature: cover_rows}
+  position:
+    needs: {actions: [cover.set_cover_position]}
+    room: {feature: cover_rows}
+  # The slats of a blind; with the buttons or the position on a card with a second row for them (firmware 0.3.1).
+  tilt:
+    needs: {actions: [cover.set_cover_tilt_position, cover.open_cover_tilt, cover.close_cover_tilt, cover.stop_cover_tilt]}
+    room: {feature: cover_rows}
+    rows: 2
+    screen: {firmware: 0.3.1}
+    one_row: none
+  buttons_tilt:
+    of: [buttons, tilt]
+    room: {feature: cover_rows}
+    rows: 2
+    screen: {firmware: 0.3.1}
+    one_row: buttons
+  position_tilt:
+    of: [position, tilt]
+    room: {feature: cover_rows}
+    rows: 2
+    screen: {firmware: 0.3.1}
+    one_row: position
+inline:
+  control: position
+  needs: {actions: [cover.set_cover_position]}
+# Where the slats stand open (`tilt_open`, a tile's choice in the editor, the first the default). Home Assistant's rule
+# is 100: its tilt runs from 0 closed to 100 fully open. Some blinds report 50 as open and 0 and 100 as closed one way
+# and the other (the SwitchBot Blind Tilt); the screen then draws them flat at 50 (cover_tile::slat_angle).
+tilt_open: ['100', '50']

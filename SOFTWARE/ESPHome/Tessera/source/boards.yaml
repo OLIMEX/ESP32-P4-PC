@@ -1,0 +1,326 @@
+# The boards ESP Screens ships, in the order New screen offers them within its two sections: the recommended boards first
+# and apart, then every other one (docs/ADDING_A_BOARD.md).
+#
+# One entry per board, keyed by the word ESP Screens knows it by (the BOARD_ID its firmware reports, and the name of
+# packages/<key>.yaml, the entry a screen installed from ESP Screens builds from over GitHub, and of checkout/<key>.yaml,
+# the one a build from a clone of this repository uses). An entry says only what
+# the hardware files cannot: what the board is called, what is printed on it, how far it has been tried, the
+# choices someone makes when a screen of it is built, its own settings (`settings`, docs/SETTINGS.md, "A board's own
+# settings") and its own steps (`steps`, docs/BOARD_STEPS.md). Everything else ESP Screens shows about a board is worked out
+# from its file under packages/boards/ by tools/generate_board_shapes.py, into screen_manager/app/boards.json: the
+# glass and its size in inches, the grid lying down and standing up, the touch controller, and what it can do
+# (camera pictures, dimming, standby, a touch calibration on the first start).
+#
+#   file      the board file under packages/boards/
+#   name      what people call the board; New screen shows it with its size in inches
+#   model     what is printed on the board or its box, to tell it from its neighbours
+#   status    stable (proven, on the project's own glass or by many screens out there), new (tried on real screens,
+#             not yet thoroughly) or experimental (built and rendered, too little test data from real screens to know
+#             how well it works)
+#   recommended  optional, true for a stable board the project recommends: New screen shows it first, in a section of
+#             its own. A stable board without it is proven but not promoted (a CYD does too little to start with).
+#   choices   optional: a substitution the board file offers for a part that differs between boards sold under the same
+#             name, with the values someone may pick when the screen is built. The first is the board file's own
+#             default and writes nothing; another is written into the screen's own YAML. Only values that people with
+#             that board confirmed work belong here. The grid is no choice of the board's: every screen takes the
+#             grids its glass holds (packages/looks/shared/grid.yaml), New screen offers them under Advanced and the
+#             editor changes them later without a build.
+#   steps     optional: what there is to do with the board beyond its firmware, once, in order (docs/BOARD_STEPS.md).
+#             New screen offers each after the screen works, and the screen's page until it is done. A step has an
+#             `id` (its words are the translations' editor.steps.<id>), a `kind` (the code that does it:
+#             screen_manager/app/board_steps.py KINDS) and what that kind needs. `chip_firmware` writes Tessera's
+#             firmware to a second chip of the board and needs `chip`, its folder under chips/.
+
+cyd:
+  file: cyd-2432s028.yaml
+  name: CYD
+  model: ESP32-2432S028
+  status: stable
+  choices:
+    # Some of these boards carry an ST7789V display controller instead of the ILI9341 (GitHub #6).
+    DISPLAY_MODEL: [ILI9341, ST7789V]
+
+cyd9342:
+  file: cyd-2432s028-ili9342.yaml
+  name: CYD
+  model: ESP32-2432S028 ILI9342
+  status: experimental
+  # The same board with an ILI9342 display controller (GitHub #50): the CYD's own file with only the display changed.
+
+guition:
+  file: guition-4848s040.yaml
+  name: Guition
+  model: ESP32-S3-4848S040
+  status: stable
+  recommended: true
+  # Its extras under Screen settings (docs/SETTINGS.md, "A board's own settings"): the backlight's PWM and its floor,
+  # which differ between batches of this board (GitHub #5, #327, #337).
+  settings: [backlight_pwm, dimmest_level]
+
+waveshare43:
+  file: waveshare-esp32s3-43.yaml
+  name: Waveshare
+  model: ESP32-S3-Touch-LCD-4.3
+  status: stable
+  choices:
+    # Some of these boards carry 8 MB of flash instead of 16 MB (GitHub #265).
+    FLASH_SIZE: [16MB, 8MB]
+
+jc8012p4a1:
+  file: guition-jc8012p4a1.yaml
+  name: Guition
+  model: JC8012P4A1
+  status: new
+  # Its extras under Screen settings, in this order (docs/SETTINGS.md, "A board's own settings").
+  settings: [media_player, microphone, call_ringtone, do_not_disturb, call_voice_switching, echo_cancellation]
+
+jc8012p4a1v3:
+  file: guition-jc8012p4a1-v3.yaml
+  name: Guition
+  model: JC8012P4A1 V3
+  status: stable
+  recommended: true
+  # Its extras under Screen settings, in this order (docs/SETTINGS.md, "A board's own settings").
+  settings: [media_player, microphone, call_ringtone, do_not_disturb, call_voice_switching, echo_cancellation]
+
+waveshare7:
+  file: waveshare-esp32s3-7.yaml
+  name: Waveshare
+  model: ESP32-S3-Touch-LCD-7
+  status: stable
+
+waveshare4b:
+  file: waveshare-esp32s3-4b.yaml
+  name: Waveshare
+  model: ESP32-S3-Touch-LCD-4B
+  status: experimental
+
+waveshare35:
+  file: waveshare-esp32s3-35.yaml
+  name: Waveshare
+  model: ESP32-S3-Touch-LCD-3.5
+  status: new
+
+jc1060p470:
+  file: guition-jc1060p470.yaml
+  name: Guition
+  model: JC1060P470
+  status: new
+  choices:
+    # In a black case or on a yellow board without one (GitHub #289): the yellow one's touch lies half a turn round.
+    BOARD_VARIANT: [black, yellow]
+  # Its extras under Screen settings, in this order (docs/SETTINGS.md, "A board's own settings").
+  settings: [media_player, microphone, call_ringtone, do_not_disturb, call_voice_switching, echo_cancellation]
+
+jc1060p470v2:
+  file: guition-jc1060p470-v2.yaml
+  name: Guition
+  model: JC1060P470 V2
+  status: stable
+  # Its extras under Screen settings, in this order (docs/SETTINGS.md, "A board's own settings").
+  settings: [media_player, microphone, call_ringtone, do_not_disturb, call_voice_switching, echo_cancellation]
+
+hosyond40:
+  file: hosyond40.yaml
+  name: Hosyond
+  model: ESP32-32E E32R40T
+  status: new
+
+jc3248w535:
+  file: guition-jc3248w535.yaml
+  name: Guition
+  model: JC3248W535
+  status: stable
+
+waveshare7b:
+  file: waveshare-esp32s3-7b.yaml
+  name: Waveshare
+  model: ESP32-S3-Touch-LCD-7B
+  status: new
+
+sunton8048s070:
+  file: sunton-8048s070.yaml
+  name: Sunton
+  model: ESP32-8048S070
+  status: new
+
+jc8012p4a1v2:
+  file: guition-jc8012p4a1-v2.yaml
+  name: Guition
+  model: JC8012P4A1 V2
+  status: experimental
+  # Its extras under Screen settings, in this order (docs/SETTINGS.md, "A board's own settings").
+  settings: [media_player, microphone, call_ringtone, do_not_disturb, call_voice_switching, echo_cancellation]
+
+tab5:
+  file: tab5.yaml
+  name: M5Stack Tab5
+  model: Tab5
+  status: new
+  choices:
+    # The display and touch controller (GitHub #240): the factory log says which, "Detected ST7123 touch controller".
+    DISPLAY_MODEL: [ST7121, ST7123]
+  # Its extras under Screen settings, in this order (docs/SETTINGS.md, "A board's own settings").
+  settings: [media_player, microphone, call_ringtone, do_not_disturb, call_voice_switching, echo_cancellation]
+
+waveshare5:
+  file: waveshare-esp32s3-5.yaml
+  name: Waveshare
+  model: ESP32-S3-Touch-LCD-5
+  status: new
+
+jc8048w550ci:
+  file: guition-jc8048w550c-i.yaml
+  name: Guition
+  model: JC8048W550C_I
+  status: experimental
+
+wavesharep4:
+  file: wavesharep4.yaml
+  name: Waveshare
+  model: ESP32-P4-86-Panel-ETH-2RO
+  status: new
+  choices:
+    # Newer units carry a JD9365DA LCD instead of the ST7703 and stay black with its sequence (GitHub #437); the
+    # JD9365's table is the one four people with such a unit run (docs/WAVESHAREP4.md, "Which LCD").
+    DISPLAY_MODEL: [ST7703, JD9365]
+  # Its extras under Screen settings, in this order (docs/SETTINGS.md, "A board's own settings").
+  settings: [media_player, microphone, call_ringtone, do_not_disturb, call_voice_switching, microphone_gain, automatic_gain, echo_cancellation]
+
+reterminald1001:
+  file: reterminald1001.yaml
+  name: reTerminal D1001
+  model: reTerminal D1001
+  status: stable
+  recommended: true
+  # Its extras under Screen settings, in this order (docs/SETTINGS.md, "A board's own settings").
+  settings: [media_player, microphone, call_ringtone, do_not_disturb, call_voice_switching, wake_when_moved, echo_cancellation]
+
+jc4880p443:
+  file: guition-jc4880p443.yaml
+  name: Guition
+  model: JC4880P443
+  status: experimental
+  # Its extras under Screen settings, in this order (docs/SETTINGS.md, "A board's own settings").
+  settings: [media_player, microphone, call_ringtone, do_not_disturb, call_voice_switching, echo_cancellation]
+
+crowpanel101:
+  file: crowpanel101.yaml
+  name: CrowPanel
+  model: Advanced 10.1 ESP32-P4
+  status: experimental
+  # Elecrow's CrowPanel Advanced 10.1-inch (DHE04310D), from Elecrow's ESPHome example and a V1.2 board a community
+  # member ran it on (GitHub #116).
+  # Its extras under Screen settings, in this order (docs/SETTINGS.md, "A board's own settings").
+  settings: [media_player, microphone, call_ringtone, do_not_disturb, call_voice_switching]
+
+waveshare4v4:
+  file: waveshare-esp32s3-4v4.yaml
+  name: Waveshare
+  model: ESP32-S3-Touch-LCD-4 V4.0
+  status: experimental
+  # Revision 4.0, with Waveshare's CH32V003 expander (GitHub #275). Earlier revisions of the same name have a TCA9554
+  # expander instead, and this board file is not for them.
+
+sensecapd1:
+  file: seeed-sensecap-indicator-d1.yaml
+  name: SenseCAP
+  model: Indicator D1, D1S, D1L, D1Pro (GX)
+  status: stable
+  recommended: true
+  # Seeed's SenseCAP Indicator D1 series with the GX panel (GitHub #277): the four models share the ESP32-S3 side.
+  # Tested by the project on its own units, buzzer included; the DX panel is not covered.
+  # Its extra under Screen settings (docs/SETTINGS.md, "A board's own settings"): how loud its buzzer plays.
+  settings: [volume]
+  # Its own step in New screen (docs/BOARD_STEPS.md): Tessera's firmware for its second chip, the RP2040 that drives
+  # the buzzer, which makes the buzzer the screen's speaker. The screen says when it is done (HELLO_BOARD_STEPS).
+  steps:
+    - id: buzzer
+      kind: chip_firmware
+      chip: indicator-rp2040
+
+reterminalsticky:
+  file: seeed-reterminal-sticky.yaml
+  name: reTerminal Sticky
+  model: Seeed reTerminal Sticky
+  status: experimental
+  # Seeed's 3.97-inch magnetic e-paper display: the first board whose glass is paper (docs/PAPER.md). Tried by the
+  # project on its own unit with the SSD1677 panel; Seeed also ships the board with an SSD2677, which ESPHome does not
+  # drive yet.
+  # Its extras under Screen settings (docs/SETTINGS.md, "A board's own settings"). Greys: the panel prints black and
+  # white with a partial refresh until its owner turns four greys on (docs/PAPER.md, "Four greys").
+  settings: [wake_when_moved, tap_sound, greys]
+
+reterminale1001:
+  file: seeed-reterminal-e1001.yaml
+  name: reTerminal E1001
+  model: Seeed reTerminal E1001
+  status: experimental
+  # Seeed's 7.5-inch e-paper display, without touch: a paper glass whose pages turn with its three keys
+  # (docs/RETERMINAL_E1001.md). Not yet tried on a unit of the project's own.
+  # Its extras under Screen settings (docs/SETTINGS.md, "A board's own settings"). Greys: the panel prints black and
+  # white with a partial refresh until its owner turns four greys on (docs/PAPER.md, "Four greys").
+  settings: [tap_sound, greys]
+
+freenovefnk0104s:
+  file: freenove-fnk0104s.yaml
+  name: Freenove
+  model: FNK0104S
+  status: experimental
+  # The 4-inch board of Freenove's ESP32-S3 display series (GitHub #285); its 2.8 and 3.5-inch boards are other glass.
+
+wt32sc01plus:
+  file: wt32sc01plus.yaml
+  name: WT32
+  model: WT32-SC01 Plus
+  status: experimental
+  # Wireless-Tag's WT32-SC01 Plus (GitHub #238), named WT32 as people call the series; not the WT32-SC01 without "Plus".
+
+wavesharep47b:
+  file: wavesharep47b.yaml
+  name: Waveshare
+  model: ESP32-P4-WIFI6-Touch-LCD-7B
+  status: experimental
+  # The ESP32-P4 7B with rev3 silicon (GitHub #271), not the ESP32-S3-Touch-LCD-7B. Its speaker and microphones are the
+  # Waveshare P4 86 panel's audio (docs/WAVESHAREP47B.md).
+  # Its extras under Screen settings, in this order (docs/SETTINGS.md, "A board's own settings").
+  settings: [media_player, microphone, call_ringtone, do_not_disturb, call_voice_switching, microphone_gain, automatic_gain, echo_cancellation]
+
+wavesharep47:
+  file: wavesharep47.yaml
+  name: Waveshare
+  model: ESP32-P4-WIFI6-Touch-LCD-7
+  status: experimental
+  # The 7-inch 720 x 1280 board of the ESP32-P4-WIFI6-Touch-LCD 7, 8 and 10.1-inch series (GitHub #274), pre-v3 silicon.
+  # Not the 7B. Its speaker and microphones are the Waveshare P4 86 panel's audio (docs/WAVESHAREP47.md).
+  # Its extras under Screen settings, in this order (docs/SETTINGS.md, "A board's own settings").
+  settings: [media_player, microphone, call_ringtone, do_not_disturb, call_voice_switching, microphone_gain, automatic_gain, echo_cancellation]
+
+waveshare101:
+  file: waveshare101.yaml
+  name: Waveshare
+  model: ESP32-P4-WIFI6-Touch-LCD-10.1
+  status: experimental
+  # The 10.1-inch board of the same series (GitHub #281), pre-v3 silicon, from a community configuration that runs on
+  # one (website wish 125). Its speaker and microphones are the Waveshare P4 86 panel's audio, not yet tried on it.
+  # Its extras under Screen settings, in this order (docs/SETTINGS.md, "A board's own settings").
+  settings: [media_player, microphone, call_ringtone, do_not_disturb, call_voice_switching, microphone_gain, automatic_gain, echo_cancellation]
+
+waveshare101v3:
+  file: waveshare101-v3.yaml
+  name: Waveshare
+  model: ESP32-P4-WIFI6-Touch-LCD-10.1 V3
+  status: stable
+  recommended: true
+  # The same board with rev3 silicon ("chip revision: v3.x" in the USB log), which Waveshare ships now: it starts only
+  # with the repository's display driver (docs/WAVESHARE101.md). Tested at length by the project on its own glass.
+  # Its extras under Screen settings, in this order (docs/SETTINGS.md, "A board's own settings").
+  settings: [media_player, microphone, call_ringtone, do_not_disturb, call_voice_switching, microphone_gain, automatic_gain, echo_cancellation]
+
+waveshare43c:
+  file: waveshare43c.yaml
+  name: Waveshare
+  model: ESP32-S3-Touch-LCD-4.3C
+  status: experimental
+  # The 4.3's glass with Waveshare's CH32V003 expander in place of the CH422G (website discussion 10): a 4.3C built
+  # from the 4.3's board file starts with its touch chip in reset.

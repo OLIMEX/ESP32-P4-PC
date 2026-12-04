@@ -1,0 +1,12 @@
+# ESP Screens - the LCD of the Waveshare ESP32-P4-86-Panel-ETH-2RO as the first units carry it: an ST7703 behind
+# MIPI-DSI. The board file takes this one or its newer batch's JD9365 (JD9365.yaml) by DISPLAY_MODEL, which New screen
+# asks for (boards.yaml `choices`, docs/WAVESHAREP4.md "Which LCD").
+#
+# ESPHome's own mipi_dsi platform knows the panel by name: the ST7703's init sequence and timings come with it.
+display:
+  - platform: mipi_dsi
+    id: my_display
+    model: WAVESHARE-P4-86-PANEL
+    enable_pin: GPIO33
+    update_interval: never
+    auto_clear_enabled: false

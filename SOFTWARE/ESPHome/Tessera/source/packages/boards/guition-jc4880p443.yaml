@@ -1,0 +1,101 @@
+# ESP Screens - Guition JC4880P443 board, EXPERIMENTAL: a 4.3-inch 480x800 MIPI-DSI panel (ST7701) with GT911
+# capacitive touch, on an ESP32-P4 with an ESP32-C6 for Wi-Fi.
+#
+# 800x480 at 217 dpi lying down, the glass of the Waveshare 4.3, so it takes that board's grid: 3 x 3 lying down and
+# 1 x 4 standing up. The panel itself is 480x800 (portrait); LVGL turns the picture and the touch a quarter, as on the
+# 10.1-inch Guition. Built from ESPHome's own panel model and the pins community configurations for this board run;
+# tried on one pre-v3 board lying down (touch, backlight, colours), the rest is in docs/JC4880P443.md. Guition sells it
+# with pre-v3 and with rev3 silicon, marked "V3" (10150002-V3) or not at all; ESP Screen Manager reads the chip and builds for the revision it finds (CHIP_REVISION, docs/CHIP_REVISIONS.md).
+# The speaker and the microphone are the Guition P4 panels' audio (hardware/guition-p4-audio.yaml) on the pins of the
+# JC-ESP32P4-M3 module board, experimental: the same codec wiring runs on a 10.1-inch V3 (pull request #259), not yet
+# on this board.
+#
+# A board file is the board's hardware, the facts the shared tree takes from it (its glass and its grid), and the
+# features it has; docs/PROFILES.md says how the files of a screen fit together, docs/ADDING_A_BOARD.md how a board
+# is added. Two entry files include this one: checkout/jc4880p443.yaml (a build on this computer) and
+# packages/jc4880p443.yaml (the package a screen builds from over GitHub).
+packages:
+  # The ESP32-P4, its memory, the ESP32-C6 for Wi-Fi, the touch bus and the backlight's pin, shared with the 10.1-inch
+  # and the 7-inch Guition.
+  hardware: !include ../hardware/guition-esp32p4.yaml
+  look: !include ../looks/standard.yaml
+  touch: !include ../features/capacitive-touch.yaml
+  backlight: !include ../features/backlight.yaml
+  camera: !include ../features/camera.yaml
+  self_test: !include ../features/self-test.yaml
+  snapshot: !include ../features/snapshot.yaml
+  # The ES8311, its speaker and its microphone, on the pins of the module board below.
+  audio: !include ../hardware/guition-p4-audio.yaml
+  # The BOOT key, GPIO35, as the standby key: a press puts the screen in standby or wakes it.
+  standby_key: !include ../features/standby-key.yaml
+
+substitutions:
+  # The key of this board file; the firmware reports it so ESP Screens knows what board a screen is.
+  BOARD_ID: "jc4880p443"
+  DEVICE_NAME: "jc4880p443-new"
+  DEVICE_FRIENDLY_NAME: "My Guition 4.3"
+  STANDBY_KEY_PIN: GPIO35                        # the standby key (features/standby-key.yaml)
+
+  # The glass: the panel's own pixels, which the display block below always drives; LVGL turns the picture and the
+  # touch together, so nothing else on this board knows which way the glass hangs. 933 diagonal pixels over
+  # 4.3 inches: the look scales its sizes by the exact density, the firmware by the nearest whole number.
+  PANEL_W: "480"
+  PANEL_H: "800"
+  DISPLAY_DPI: "216.966"
+  # The LVGL angle that lays this panel out lying down (800 x 480). Standing up is a quarter further, 180, which is
+  # the way up community configurations for this board run it.
+  ROTATION_LANDSCAPE: "90"
+  # The grid a screen starts with, lying down, as on the Waveshare 4.3 with the same glass; the owner picks another in
+  # the editor within what the glass holds (docs/RESPONSIVE.md, "The grid a screen is given").
+  GRID_COLS: "3"
+  GRID_ROWS: "3"
+  # The grid it starts with standing up: one column of four keeps the standard tile size.
+  GRID_COLS_PORTRAIT: "1"
+  GRID_ROWS_PORTRAIT: "4"
+  # More tiles and pages than the 64 and eight of a board without PSRAM (firmware 0.34.0+): an ESP32-P4 has the PSRAM and
+  # the memory inside the chip for them, and the memory budget (tile_memory.h) says how many a layout really takes.
+  SCREEN_MAX_TILES: "256"
+  SCREEN_MAX_PAGES: "16"
+  SCREEN_MAX_BAR_ITEMS: "12"                   # a wider top bar where the glass has the width for it
+  LVGL_BUFFER_SIZE: "50%"                       # LVGL's draw buffer as a share of the screen, as on the other P4 boards
+  # The Wi-Fi link at 20 MHz instead of 40: what community configurations for this board run.
+  HOSTED_SDIO_FREQUENCY: "20MHz"
+  # The audio on the JC-ESP32P4-M3 module board (hardware/guition-p4-audio.yaml): the microphone's data and the
+  # amplifier's enable.
+  AUDIO_DIN_PIN: GPIO48
+  AUDIO_AMPLIFIER_PIN: GPIO11
+  # The camera's sensor (the feature camera_sensor, docs/PLUGINS.md): the OmniVision OV02C10 on the MIPI-CSI port of
+  # the boards that carry one (the "C" in Guition's model name). It answers on the touch bus at 0x36, clocks itself
+  # and has no reset or power-down pin; a camera plugin drives it (screen_camera), as Guition's own camera example for the JC4880P443C sets it (SCCB on GPIO7 and GPIO8).
+  CAMERA_I2C: touch_bus
+  CAMERA_XCLK_PIN: "-1"                        # the sensor has its own clock
+
+# ============================================================
+# No need to edit below this line.
+# ============================================================
+
+esphome:
+  # This board asks for more ESPHome than the packages' own min_version (packages/core.yaml): its audio (the
+  # speaker_source media player, the resamplers) is built and tried on 2026.9.0, as on the other boards with a speaker.
+  # A board file's min_version wins over the core's.
+  # 2026.9.1 and not 2026.9.0, as on every ESP32-P4 board: ESPHome's mipi_dsi before it stops a chip of revision 3
+  # while the display starts, and a board of any P4 model may carry that silicon (docs/CHIP_REVISIONS.md).
+  min_version: 2026.9.1
+
+# ESPHome's own mipi_dsi platform knows this panel by name (2026.6.2+): `model: JC4880P443` brings the ST7701's init
+# sequence, its timings and its reset pin. The panel is 480x800; LVGL turns it a quarter (LVGL_ROTATION).
+display:
+  - platform: mipi_dsi
+    id: my_display
+    model: JC4880P443
+    update_interval: never
+    auto_clear_enabled: false
+
+# ESPHome's own gt911 platform; the GT911 reports the panel's own pixels, so the transform stays the core's. The
+# community configurations for this board name no reset or interrupt pin for it.
+touchscreen:
+  - platform: gt911
+    id: ts_touch
+    i2c_id: touch_bus
+    display: my_display
+    update_interval: 20ms

@@ -1,0 +1,342 @@
+# ESP Screens - Seeed reTerminal D1001: an 8-inch 1280 x 800 MIPI-DSI panel with GSL3670 capacitive touch, on an
+# ESP32-P4 (pre-v3, "chip revision: v1.3") with 32 MB of flash and PSRAM and an ESP32-C6 for Wi-Fi, on a battery.
+#
+# Most of the board hangs on an XL9535 IO expander on the second I2C bus: the power hold that keeps the board on when
+# it runs on its battery, the panel's power, reset and backlight supply, the touch reset, the camera, the speaker
+# amplifier and the charger. The pins come from Seeed's BSP (github.com/Seeed-Studio/reTerminal-D1001,
+# esp32_p4_re_terminal_d1001.h); docs/RETERMINALD1001.md says what has been tried on the glass.
+#
+# A board file is the board's hardware, the facts the shared tree takes from it (its glass and its grid), and the
+# features it has; docs/PROFILES.md says how the files of a screen fit together, docs/ADDING_A_BOARD.md how a board
+# is added.
+packages:
+  # The ESP32-P4 with its ESP32-C6, on this board's own pins (the substitutions below).
+  hardware: !include ../hardware/esp32p4-c6.yaml
+  look: !include ../looks/standard.yaml
+  touch: !include ../features/capacitive-touch.yaml
+  backlight: !include ../features/backlight.yaml
+  camera: !include ../features/camera.yaml
+  self_test: !include ../features/self-test.yaml
+  snapshot: !include ../features/snapshot.yaml
+  # The battery: its voltage on GPIO18 through a divider of two, and Seeed's own discharge curve (docs/BATTERY.md).
+  battery_voltage: !include ../features/battery-voltage.yaml
+  battery_adc: !include ../features/battery-adc.yaml
+  # The RGB LED beside the camera, as a light in Home Assistant (outputs below).
+  rgb_led: !include ../features/rgb-led.yaml
+  # The button on top as the standby key (features/standby-key.yaml): high while pressed, no pull-up.
+  standby_key: !include ../features/standby-key.yaml
+  # The LSM6DS3TR-C motion sensor (board_motion below) wakes the screen when the board is picked up.
+  wake_when_moved: !include ../features/wake-when-moved.yaml
+  # The two microphones (an ES7210 on a bus of its own) and the loudspeaker (an ES8311) as the screen's audio: parts,
+  # with their wiring below (docs/PROFILES.md, "Parts").
+  microphones: !include ../hardware/parts/es7210.yaml
+  speaker: !include ../hardware/parts/es8311.yaml
+
+substitutions:
+  # The key of this board file; the firmware reports it so ESP Screens knows what board a screen is.
+  BOARD_ID: "reterminald1001"
+  DEVICE_NAME: "reterminald1001-new"
+  DEVICE_FRIENDLY_NAME: "My reTerminal D1001"
+
+  # The glass: the panel's own pixels and its density, 1509 diagonal pixels over 8.0 inches.
+  PANEL_W: "800"
+  PANEL_H: "1280"
+  DISPLAY_DPI: "188.680"
+  # The LVGL angle that lays this panel out lying down (1280 x 800). Standing up is a quarter further.
+  ROTATION_LANDSCAPE: "270"
+  # The tile grid: columns and rows of cells lying down, and standing up.
+  GRID_COLS: "5"
+  GRID_ROWS: "5"
+  GRID_COLS_PORTRAIT: "3"
+  GRID_ROWS_PORTRAIT: "8"
+  LVGL_BUFFER_SIZE: "50%"                       # LVGL's draw buffer as a share of the screen
+  # ESPHome's preset for this panel (gsl3670 model SEEED-RETERMINAL-D1001) reads the glass as the panel is built,
+  # turned against the picture; the shared tree reads the transform from these three names.
+  TOUCH_SWAP_XY: "true"
+  TOUCH_MIRROR_X: "true"
+  TOUCH_MIRROR_Y: "true"
+  # More tiles and pages than the 64 and eight of a board without PSRAM (firmware 0.34.0+).
+  SCREEN_MAX_TILES: "256"
+  SCREEN_MAX_PAGES: "16"
+  SCREEN_MAX_BAR_ITEMS: "12"
+
+  # The ESP32-C6's SDIO link and the touch bus, on this board's own pins (hardware/esp32p4-c6.yaml).
+  HOSTED_RESET_PIN: GPIO13
+  HOSTED_CMD_PIN: GPIO6
+  HOSTED_CLK_PIN: GPIO11
+  HOSTED_D0_PIN: GPIO7
+  HOSTED_D1_PIN: GPIO8
+  HOSTED_D2_PIN: GPIO9
+  HOSTED_D3_PIN: GPIO10
+  TOUCH_SDA: GPIO37
+  TOUCH_SCL: GPIO38
+  STANDBY_KEY_PIN: GPIO3
+  STANDBY_KEY_INVERTED: "false"
+  STANDBY_KEY_PULLUP: "false"
+
+  # The battery (docs/BATTERY.md): ADC1 channel 2 through two equal resistors, read only while the XL9535 switches
+  # the divider on (pin 6, below). Seeed's BSP turns the voltage into a level with a curve of 21 points in steps of
+  # 5 %, from 3.262 V (empty) to 4.047 V (full); this is that curve.
+  BATTERY_PIN: GPIO18
+  BATTERY_LEVEL_FORMULA: >-
+    ([](float x) { static const float t[21] = {3.262f, 3.390f, 3.467f, 3.554f, 3.619f, 3.659f, 3.686f, 3.710f,
+    3.731f, 3.752f, 3.774f, 3.797f, 3.827f, 3.855f, 3.880f, 3.901f, 3.915f, 3.934f, 3.958f, 3.978f, 4.047f};
+    if (x < t[0]) return 0.0f; for (int i = 1; i < 21; i++) if (x < t[i]) return (i - 1) * 5.0f + 5.0f * (x - t[i - 1]) / (t[i] - t[i - 1]);
+    return 100.0f; })(v)
+
+  # The audio: two I2S buses, one for the ES7210 that reads the two microphones and one for the ES8311 that drives the
+  # NS4150B amplifier, so the screen can listen and speak at the same time. Both chips sit on board_bus. The ES7210's
+  # MIC3 has the ES8311's line output on it, straight (Seeed's schematic, "Loopback"), so the playback reference needs
+  # no gain, and echo is cancelled with it; AUDIO_TRANSPORT "split" in a screen's Override YAML leaves that out
+  # (docs/P4_AUDIO.md).
+  AUDIO_I2C: board_bus
+  AUDIO_TRANSPORT: "split-aec"
+  AUDIO_MIC_MCLK_PIN: GPIO29
+  AUDIO_MIC_BCLK_PIN: GPIO28
+  AUDIO_MIC_LRCLK_PIN: GPIO27
+  AUDIO_DIN_PIN: GPIO26
+  AUDIO_MCLK_PIN: GPIO33
+  AUDIO_BCLK_PIN: GPIO32
+  AUDIO_LRCLK_PIN: GPIO31
+  AUDIO_DOUT_PIN: GPIO30
+  AUDIO_REFERENCE_GAIN: "0dB"
+
+  # The camera's sensor (the feature camera_sensor, docs/PLUGINS.md): the SC2356 on the MIPI-CSI port answers on the
+  # touch bus, and its clock (CAMERA_XCLK_PIN) is its own. The board powers it (switches below); a camera plugin drives
+  # it (screen_camera).
+  CAMERA_I2C: touch_bus
+  CAMERA_XCLK_PIN: "-1"                        # the sensor has its own clock
+
+# ============================================================
+# No need to edit below this line.
+# ============================================================
+
+esphome:
+  # ESPHome knows this panel (mipi_dsi and gsl3670, model SEEED-RETERMINAL-D1001) from 2026.9.0, the add-on's ESPHome.
+  # 2026.9.1 and not 2026.9.0, as on every ESP32-P4 board: ESPHome's mipi_dsi before it stops a chip of revision 3
+  # while the display starts, and a board of any P4 model may carry that silicon (docs/CHIP_REVISIONS.md).
+  min_version: 2026.9.1
+
+# The log on the USB port. hardware/esp32p4-c6.yaml puts it on UART0, whose pins on the ESP32-P4 are GPIO37 and GPIO38:
+# on this board those carry the touch bus, and UART0 there crashed the first boot in uart_hal_init (interrupt watchdog).
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+
+esp32:
+  # The chip has 32 MB; ESPHome takes OTA on 32 MB only with ESP-IDF's experimental features, so the firmware uses the
+  # first 16 MB, as the other P4 boards do, which is five times what it needs.
+  flash_size: 16MB
+
+# The second I2C bus: the XL9535 expander, the ES8311 and ES7210 audio chips, the LSM6DS3 motion sensor and the
+# PCF8563 clock. The first one, touch_bus, is the touch panel's, the camera's and the light sensor's.
+i2c:
+  - id: board_bus
+    sda: GPIO20
+    scl: GPIO21
+    frequency: 400kHz
+    scan: true
+
+# Most of the board's power and resets (pins from Seeed's BSP). ESPHome numbers the XL9535's two ports 0-7 and 10-17,
+# Seeed's BSP its sixteen lines 0-15, so the BSP's line 8 is pin 10 here. The panel's own lines (0 power, 7 backlight
+# supply, 2 reset) belong to the mipi_dsi preset and the touch reset (14, the BSP's 12) to the gsl3670 preset.
+xl9535:
+  - id: board_expander
+    i2c_id: board_bus
+
+switch:
+  # Pin 10 (BSP line 8) holds the board's 3.3 V on: on the battery, the board turns itself off without it.
+  - platform: gpio
+    id: board_power_hold
+    internal: true
+    restore_mode: ALWAYS_ON
+    pin: {xl9535: board_expander, number: 10}
+  # Pin 6 connects the battery's divider to the ADC.
+  - platform: gpio
+    id: board_battery_read
+    internal: true
+    restore_mode: ALWAYS_ON
+    pin: {xl9535: board_expander, number: 6}
+  # Pin 13 (BSP line 11) powers the loudspeaker's amplifier.
+  - platform: gpio
+    id: board_speaker_amp
+    internal: true
+    restore_mode: ALWAYS_ON
+    pin: {xl9535: board_expander, number: 13}
+  # The camera's sensor, powered at start as Seeed's BSP does it: pin 1 (BSP line 1) its supply, pin 3 (BSP line 3) out
+  # of power-down, pin 11 (BSP line 9) out of reset. It takes next to nothing until a camera plugin asks for pictures.
+  - platform: gpio
+    id: board_camera_power
+    internal: true
+    restore_mode: ALWAYS_ON
+    pin: {xl9535: board_expander, number: 1}
+  - platform: gpio
+    id: board_camera_awake
+    internal: true
+    restore_mode: ALWAYS_ON
+    pin: {xl9535: board_expander, number: 3}
+  - platform: gpio
+    id: board_camera_run
+    internal: true
+    restore_mode: ALWAYS_ON
+    pin: {xl9535: board_expander, number: 11}
+  # Pin 12 (BSP line 10) stops the charger when high: low, so the battery charges on USB.
+  - platform: gpio
+    id: board_charge_off
+    internal: true
+    restore_mode: ALWAYS_OFF
+    pin: {xl9535: board_expander, number: 12}
+
+binary_sensor:
+  # Low while the charger charges the battery (GPIO15, pulled up). While it charges the level is not known
+  # (board_battery_measure: the top bar shows the charging bolt alone); when charging stops (unplugged or full), the
+  # battery settles before it is measured again.
+  - platform: gpio
+    id: board_battery_charging
+    name: "Battery Charging"
+    device_class: battery_charging
+    pin:
+      number: GPIO15
+      inverted: true
+      mode: {input: true, pullup: true}
+    on_state:
+      - lambda: |-
+          static bool was = false;
+          if (x) {
+            id(screen_battery_voltage).publish_state(NAN);
+            id(screen_battery_level).publish_state(NAN);
+          } else if (was) {
+            id(board_battery_settled_at) = millis() + 2 * 60 * 1000;
+          }
+          was = x;
+
+# The backlight, a PWM pin; 1220 Hz, where this panel does not flicker at low levels (HA community thread). The RGB
+# LED's three lines light when low (Seeed's BSP drives them at 100 % minus the level).
+output:
+  - platform: ledc
+    pin: GPIO14
+    frequency: 1220Hz
+    id: gpio_backlight_pwm
+  - platform: ledc
+    pin: GPIO22
+    id: output_red
+    inverted: true
+  - platform: ledc
+    pin: GPIO36
+    id: output_green
+    inverted: true
+  - platform: ledc
+    pin: GPIO23
+    id: output_blue
+    inverted: true
+
+# The LSM6DS3TR-C motion sensor, ten times a second: the readings go to Wake when moved
+# (features/wake-when-moved.yaml), and the temperature it measures on its own chip, averaged over a minute, is warmer
+# than the room the board stands in: it shows how warm the board runs. The gyroscope at its finest range, 250 degrees a
+# second, which a hand picking the board up stays within.
+motion:
+  - platform: lsm6ds
+    id: board_motion
+    i2c_id: board_bus
+    update_interval: 100ms
+    gyroscope_range: 250DPS
+
+sensor:
+  - platform: lsm6ds
+    lsm6ds_id: board_motion
+    type: temperature
+    name: "Board Temperature"
+    entity_category: diagnostic
+    accuracy_decimals: 1
+    filters:
+      - throttle_average: 60s
+  # The battery's voltage and level (features/battery-adc.yaml, battery-voltage.yaml) come from board_battery_measure
+  # below, not on intervals of their own.
+  - id: !extend screen_battery_voltage
+    update_interval: never
+  - id: !extend screen_battery_level
+    update_interval: never
+
+script:
+  # The battery, once a minute: its voltage, then the level from it, measured only while nothing charges it. The level
+  # comes from the voltage (Seeed's curve), and a charging cell reads above what it holds: 0.1 V from the current at
+  # once, and more that fades over minutes. On the bench the level ran 15 % ahead after half an hour on the charger, and
+  # a pause of the charger for the reading took away only the first part (3.704 V charging, 3.586 V 0.2 s into a pause,
+  # 3.570 V at 60 s, then 3.630 V a minute after unplugging). So:
+  # - while it charges, the level and the voltage are not known (board_battery_charging), and the top bar shows the
+  #   charging bolt without a number;
+  # - when charging stops, the cell settles for two minutes first: on the bench, against the steady fall of 12 mV a
+  #   minute as the screen used it, it read 48 mV high one minute after unplugging, 6 mV at two and nothing at three;
+  # - on the battery the level only falls, so a screen going to standby (less current, a little more voltage) does not
+  #   raise it.
+  - id: board_battery_measure
+    mode: single
+    then:
+      - lambda: |-
+          if (id(board_battery_charging).state) return;
+          if ((int32_t) (millis() - id(board_battery_settled_at)) < 0) return;
+          // publish_state takes the pin's voltage and applies the sensor's divider.
+          const float pin = id(screen_battery_voltage).sample();
+          const float held = id(screen_battery_voltage).state / ${BATTERY_DIVIDER}f;
+          id(screen_battery_voltage).publish_state(std::isnan(held) ? pin : std::min(pin, held));
+          id(screen_battery_level).update();
+
+globals:
+  # When the battery has settled after charging (millis, board_battery_measure).
+  - id: board_battery_settled_at
+    type: uint32_t
+    initial_value: '0'
+
+# The PCF8563 clock keeps the time while the board is off or Home Assistant away: read at the start, so a clock shows
+# the time before Home Assistant has given it, and written once an hour from Home Assistant's time.
+time:
+  - platform: pcf8563
+    id: board_rtc
+    i2c_id: board_bus
+
+interval:
+  - interval: 1min
+    startup_delay: 5s
+    then:
+      - script.execute: board_battery_measure
+  - interval: 1h
+    then:
+      - if:
+          condition:
+            lambda: 'return id(homeassistant_time).now().is_valid();'
+          then:
+            - pcf8563.write_time: board_rtc
+
+# ESPHome's gsl3670 preset for this panel brings the range it reports, its firmware table and its reset (the XL9535's
+# pin 14) and interrupt (GPIO16) lines. The touch starts after the display (setup_priority below its 600, above LVGL's
+# 395): the panel's power on the XL9535 (pins 0 and 7) also feeds the touch chip, and the display switches it on. After
+# a cold start (a flat battery, the first power) the expander starts with every pin off, so a touch that started first
+# found no chip, loaded its firmware into nothing and never reported a touch. A restart hid it: the expander keeps its
+# pins.
+touchscreen:
+  - platform: gsl3670
+    model: SEEED-RETERMINAL-D1001
+    id: ts_touch
+    i2c_id: touch_bus
+    display: my_display
+    update_interval: 20ms
+    setup_priority: 500
+
+# ESPHome's mipi_dsi preset for this panel: the JD9365's init sequence, its timings, and its power, backlight supply
+# and reset on the XL9535.
+display:
+  - platform: mipi_dsi
+    id: my_display
+    model: SEEED-RETERMINAL-D1001
+    update_interval: never
+    auto_clear_enabled: false
+    # The panel at 58.9 Hz instead of the preset's 68.6 (pclk 70 MHz instead of 80): the DSI bridge reads an eighth
+    # less from PSRAM for the panel, the bus it shares with the live tiles' pictures, the camera and the H.264 encoder.
+    # Max's eye, 2026-10-29, on a page of five live camera tiles with the screen's own camera streamed to another screen:
+    # one or two whole frames of light blue a minute at 80 MHz, none in a quarter of an hour at 70, with the panel watch
+    # counting 0 dry frames both times (the DSI stream never stalls; the frame itself is what goes wrong under bus
+    # load). The front porch goes with it so the DSI host's line stays a whole number of lane byte clocks (ESP-IDF
+    # 5.5.5 mipi_dsi_hal.c host_dpi_set_horizontal_timing scales a line by lane rate / pixel clock / 8 and rounds):
+    # 896 pixels x 1.5 Gbps / 70 MHz / 8 = 2400 exactly, where the preset's 880 at 80 MHz made 2062.5. The other P4
+    # panels already run near this (Guition 10.1 54 MHz, Tab5 60 MHz); only this board's preset asked for 80.
+    hsync_front_porch: 56
+    pclk_frequency: 70MHz

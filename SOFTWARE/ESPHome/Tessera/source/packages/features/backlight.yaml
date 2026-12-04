@@ -1,0 +1,40 @@
+# ESP Screens - a backlight the firmware dims through one script, set_backlight, for a board that includes this file.
+#
+# The board file names the output that drives the glass, `id: gpio_backlight_pwm` (a PWM pin, or a line on an
+# expander that is lit or dark); this file puts the light on it and the one script that sets its level. Which level and
+# how fast is the standby's to say (components/smart_display/screen_standby.h: waking, standby and night) and an
+# alert's (alert_life.h: its blinks and its end).
+# A backlight that must never go dark adds features/backlight-always-on.yaml after this file.
+substitutions:
+  # An update coming in (ota_status::wake, firmware 0.38.0): the glass at its brightness at once. ESPHome's update holds
+  # the loop that runs the light's transition, so the level goes straight to the output, with the light's own gamma.
+  OTA_BACKLIGHT: |-
+    id(gpio_backlight_pwm)->set_level(powf(screen_settings::current.brightness / 100.0f, id(back_light)->get_gamma_correct()));
+  # The light to a level (percent) over so many ms, for the standby and an alert's blinks: the one script below.
+  SET_BACKLIGHT: "id(set_backlight).execute(level, ms);"
+  # The light comes on at the screen's brightness when it starts, with the light's own transition.
+  BOOT_BACKLIGHT: "id(back_light).turn_on().set_brightness(screen_settings::current.brightness / 100.0f).perform();"
+
+light:
+  # The firmware owns the backlight: brightness, standby, night and alerts set it, and the minute tick
+  # restores it. Home Assistant uses the brightness numbers and the Wake and Sleep buttons (0.2.46+).
+  - platform: monochromatic
+    output: gpio_backlight_pwm
+    name: "Display Backlight"
+    id: back_light
+    internal: true
+    restore_mode: ALWAYS_ON
+    default_transition_length: 150ms
+
+script:
+  # One owner for the backlight level, through ESPHome's own light transition (firmware 0.2.57+). Firmware 0.2.13-0.2.56
+  # stepped the duty with the LEDC hardware fader by reaching into ESPHome's LEDC output, which ESPHome 2026.8 made final;
+  # a new call interrupts the running transition from where it is, as ESPHome does for any light.
+  - id: set_backlight
+    mode: restart
+    parameters:
+      level: int
+      ms: int
+    then:
+      - lambda: |-
+          id(back_light).turn_on().set_transition_length(ms).set_brightness(level / 100.0f).perform();

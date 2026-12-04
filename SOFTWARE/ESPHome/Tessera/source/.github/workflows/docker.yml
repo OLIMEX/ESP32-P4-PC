@@ -1,0 +1,76 @@
+# The Screen Manager image (screen_manager/Dockerfile) built on every push to main or dev that changes the app, every
+# release tag and every pull request, for both architectures the app ships (config.yaml `arch`). A push publishes it to
+# the GitHub Container Registry, so a Docker install (docs/DOCKER.md) can pull it instead of building from the Git
+# context. A pull request and a fork only build it: a fork's token can't write this repository's packages, and a fork's
+# own pushes shouldn't fill its owner's registry. dev's image is `:dev`, the dev app (docs/DOCKER.md, "Testing dev"):
+# the one CI a push to dev starts, and only when the image changes, since the firmware comes from GitHub at its build.
+name: Docker image
+
+on:
+  push:
+    branches: [main, dev]
+    tags: ["screens-v*"]
+    # What the image is made of. GitHub doesn't apply this to a tag, so every release tag builds.
+    paths: ["screen_manager/**", ".github/workflows/docker.yml"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: docker-${{ github.ref }}
+  # dev moves quickly: a newer push replaces the build of an older one, so `:dev` never goes back to an older commit.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/dev' }}
+
+env:
+  IMAGE: ghcr.io/${{ github.repository }}
+  PUSH: ${{ github.event_name != 'pull_request' && !github.event.repository.fork }}
+
+jobs:
+  image:
+    name: image
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      # The app's version from screen_manager/config.yaml, the same number Home Assistant shows.
+      - name: App version
+        id: app
+        run: |
+          version=$(sed -n 's/^version: "\(.*\)"$/\1/p' screen_manager/config.yaml)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        if: env.PUSH == 'true'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      # latest follows main; every commit also gets its sha, a branch its name (dev: `:dev`), and main the app version.
+      - uses: docker/metadata-action@v5
+        id: meta
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=raw,value=${{ steps.app.outputs.version }},enable={{is_default_branch}}
+            type=ref,event=branch
+            type=ref,event=tag
+            type=ref,event=pr
+            type=sha,format=long
+      - uses: docker/build-push-action@v6
+        with:
+          context: screen_manager
+          platforms: linux/amd64,linux/arm64
+          push: ${{ env.PUSH == 'true' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            BUILD_VERSION=${{ steps.app.outputs.version }}
+            CHANNEL=${{ github.ref == 'refs/heads/dev' && 'dev' || '' }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

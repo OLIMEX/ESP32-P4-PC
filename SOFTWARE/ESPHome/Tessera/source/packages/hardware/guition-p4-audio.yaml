@@ -1,0 +1,37 @@
+# ESP Screens - the speaker and the microphone of the Guition ESP32-P4 panels, for a board file that includes this one:
+# the 10.1-inch JC8012P4A1 (its first build, the V2 and the V3), the 7-inch JC1060P470 (and its V2) and the 4.3-inch
+# JC4880P443, as Guition's schematics wire them.
+#
+# One ES8311 codec at 0x18 on the touch panel's I2C bus does both ways: its DAC drives an NS4150 amplifier and a 2-pin
+# speaker connector, its ADC reads one analogue MEMS microphone on its own MIC1P/MIC1N inputs. There is no ES7210, so no
+# second microphone; the playback reference for echo cancellation is the codec's own feedback, where a screen picks
+# that transport (parts/es8311-voice.yaml). The codec has one I2S bus, MCLK GPIO13, BCLK GPIO12, LRCLK GPIO10 and the speaker's data on GPIO9 (its
+# DSDIN), at 16 kHz as Guition's own firmware runs it. Two pins differ between the two circuit boards Guition builds
+# these panels on, and the board file states them:
+#
+# - AUDIO_DIN_PIN, the microphone's data (the codec's ASDOUT): GPIO11 on the 10.1-inch board, GPIO48 on the
+#   JC-ESP32P4-M3 module board of the 7-inch and the 4.3-inch;
+# - AUDIO_AMPLIFIER_PIN, the amplifier's enable, high for on, with a pull-down that keeps it off until the firmware turns
+#   it on: GPIO20 on the 10.1-inch board, GPIO11 on the module board.
+#
+# The speaker's bus runs all the time, in silence between sounds, so the amplifier stays on, as on the reTerminal D1001
+# (switching it with every sound cut off the start of a short one).
+packages:
+  voice: !include parts/es8311-voice.yaml
+
+substitutions:
+  AUDIO_I2C: touch_bus
+  AUDIO_MCLK_PIN: GPIO13
+  AUDIO_BCLK_PIN: GPIO12
+  AUDIO_LRCLK_PIN: GPIO10
+  AUDIO_DOUT_PIN: GPIO9
+  # The ES8311 maps ESPHome's volume from 0 (-95.5 dB) to 255 (+32 dB), half a decibel a step (parts/es8311.yaml). The
+  # media player stops at the DAC's 0 dB (features/audio-player.yaml): above it a full-scale sound clips, and a community
+  # member found full volume distorting and browning out a 10.1-inch V2.
+
+switch:
+  - platform: gpio
+    id: board_speaker_amp
+    internal: true
+    pin: ${AUDIO_AMPLIFIER_PIN}
+    restore_mode: ALWAYS_ON

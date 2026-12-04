@@ -1,0 +1,17 @@
+# Number. Home Assistant: homeassistant/components/number.
+# Home Assistant's own facts for it (flags, actions) come from its source: catalogue/_ha.json (tools/read_ha_source.py).
+# docs/CATALOGUE.md says what every key means.
+domain: number
+shelf: wide                 # the size the library shows it at
+memory: {bytes: 96, extras: false}
+displays:
+  standard: {}
+  watch: {}
+controls:
+  stepper:
+    needs: {actions: [number.set_value]}
+  slider:
+    needs: {actions: [number.set_value]}
+inline:
+  control: slider
+  needs: {actions: [number.set_value]}

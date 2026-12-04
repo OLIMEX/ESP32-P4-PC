@@ -1,0 +1,78 @@
+{
+  "firmware": "0.71.0",
+  "profiles": [
+    {
+      "dpi": 118,
+      "look": "standard"
+    },
+    {
+      "dpi": 124,
+      "look": "standard"
+    },
+    {
+      "dpi": 133,
+      "look": "standard"
+    },
+    {
+      "dpi": 143,
+      "look": "compact"
+    },
+    {
+      "dpi": 144,
+      "look": "standard"
+    },
+    {
+      "dpi": 146,
+      "look": "compact"
+    },
+    {
+      "dpi": 149,
+      "look": "standard"
+    },
+    {
+      "dpi": 165,
+      "look": "standard"
+    },
+    {
+      "dpi": 170,
+      "look": "standard"
+    },
+    {
+      "dpi": 172,
+      "look": "standard"
+    },
+    {
+      "dpi": 187,
+      "look": "standard"
+    },
+    {
+      "dpi": 189,
+      "look": "standard"
+    },
+    {
+      "dpi": 210,
+      "look": "standard"
+    },
+    {
+      "dpi": 217,
+      "look": "standard"
+    },
+    {
+      "dpi": 235,
+      "look": "standard"
+    },
+    {
+      "dpi": 254,
+      "look": "standard"
+    },
+    {
+      "dpi": 255,
+      "look": "standard"
+    },
+    {
+      "dpi": 294,
+      "look": "standard"
+    }
+  ],
+  "plugin_abi": "6c36b7b48fe576e7"
+}

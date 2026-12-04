@@ -1,0 +1,26 @@
+# Ethernet on a Guition JC1060P470 V2 (GitHub #497, docs/JC1060P470.md "Ethernet"): the IP101's RMII bus takes GPIO35,
+# the BOOT key the board file uses as the standby key, so the override removes the key with the Ethernet block.
+binary_sensor:
+  - id: !remove board_button
+
+network:
+  priority:
+    - ethernet
+    - wifi
+
+ethernet:
+  type: IP101
+  mdc_pin: GPIO31
+  mdio_pin: GPIO52
+  clk:
+    pin: GPIO50
+    mode: CLK_EXT_IN
+  phy_addr: 1
+  power_pin: GPIO51
+  on_connect:
+    then:
+      - delay: 2s
+      - wifi.disable:
+  on_disconnect:
+    then:
+      - wifi.enable:

@@ -1,0 +1,163 @@
+# ESP Screens - Guition JC1060P470 board (sold as JC1060P470C_I_W_Y), EXPERIMENTAL: a 7-inch 1024x600 MIPI-DSI panel
+# with GT911 capacitive touch, on an ESP32-P4 with an ESP32-C6 for Wi-Fi.
+#
+# 1024x600 at 170 dpi, the standard look, a grid of 4 x 4 cells lying down and 2 x 7 standing up, as on the
+# 7-inch Waveshare. The panel is 1024x600 itself, so it lies down without a turn.
+# Built from ESPHome's own panel model (with a hardware reset added) and the pins community configurations agree on; nobody on the project has
+# tried it on the glass yet (docs/JC1060P470.md has what to check). Panels whose rear label says "V2" after the
+# material number carry a different LCD and need guition-jc1060p470-v2.yaml instead.
+# The speaker and the microphone are the Guition P4 panels' audio (hardware/guition-p4-audio.yaml) on the pins of the
+# JC-ESP32P4-M3 module board this panel is built on (LCD reset GPIO0), experimental: the same codec wiring runs on a
+# 10.1-inch V3 (pull request #259), not yet on this board. Guition also sells this 7-inch on a yellow board with the
+# bare chips and no case (JC1060P470C_I_W): its touch lies half a turn round and it has the 10.1-inch's audio pins,
+# which BOARD_VARIANT below gives it (docs/JC1060P470.md).
+#
+# A board file is the board's hardware, the facts the shared tree takes from it (its glass and its grid), and the
+# features it has; docs/PROFILES.md says how the files of a screen fit together, docs/ADDING_A_BOARD.md how a board
+# is added. Two entry files include this one: checkout/jc1060p470.yaml (a build on this computer) and
+# packages/jc1060p470.yaml (the package a screen builds from over GitHub).
+packages:
+  # The board apart from its LCD: the ESP32-P4 and its ESP32-C6 (shared with the 10.1-inch) and the GT911, shared
+  # with the V2.
+  hardware: !include ../hardware/guition-jc1060p470.yaml
+  look: !include ../looks/standard.yaml
+  touch: !include ../features/capacitive-touch.yaml
+  backlight: !include ../features/backlight.yaml
+  camera: !include ../features/camera.yaml
+  self_test: !include ../features/self-test.yaml
+  snapshot: !include ../features/snapshot.yaml
+  # The ES8311, its speaker and its microphone, on the pins of the module board below.
+  audio: !include ../hardware/guition-p4-audio.yaml
+  # The BOOT key, GPIO35 (in a window on the back of the black case), as the standby key: a press puts the screen
+  # in standby or wakes it.
+  # GPIO35 also reaches the Ethernet chip's TXD1, which no board file drives. A screen that adds Ethernet in its own
+  # YAML gives the pin up with `binary_sensor: - id: !remove board_button` (GitHub #497, docs/JC1060P470.md, "Ethernet").
+  standby_key: !include ../features/standby-key.yaml
+
+substitutions:
+  # The key of this board file; the firmware reports it so ESP Screens knows what board a screen is.
+  BOARD_ID: "jc1060p470"
+  DEVICE_NAME: "jc1060p470-new"
+  DEVICE_FRIENDLY_NAME: "My Guition 7"
+  STANDBY_KEY_PIN: GPIO35                        # the standby key (features/standby-key.yaml)
+
+  # The glass: the panel's own pixels, which the display block below always drives, and its density: 1187 diagonal
+  # pixels over 7 inches. The look scales its sizes by the exact density, the firmware by the nearest whole number.
+  PANEL_W: "1024"
+  PANEL_H: "600"
+  DISPLAY_DPI: "169.548"
+  # The tile grid: columns and rows of cells. The shared tree places every cell from these
+  # (runtime_tiles::place_page), so a board with more room states more columns or rows.
+  GRID_COLS: "4"
+  GRID_ROWS: "4"
+  # The cells of a page when this screen stands up: two columns of seven keep the standard tile size.
+  GRID_COLS_PORTRAIT: "2"
+  GRID_ROWS_PORTRAIT: "7"
+  # More tiles and pages than the 64 and eight of a board without PSRAM (firmware 0.34.0+): an ESP32-P4 has the PSRAM and
+  # the memory inside the chip for them, and the memory budget (tile_memory.h) says how many a layout really takes.
+  SCREEN_MAX_TILES: "256"
+  SCREEN_MAX_PAGES: "16"
+  SCREEN_MAX_BAR_ITEMS: "12"                   # a wider top bar where the glass has the width for it
+  # LVGL's draw buffer as a share of the screen. A quarter of 1024x600 is 300 KB, most of what the chip keeps free
+  # inside it, so the buffer goes to PSRAM at once, as on the 10.1-inch (docs/ADDING_A_BOARD.md).
+  LVGL_BUFFER_SIZE: "50%"
+  # Which of Guition's two boards this is, which New screen asks (boards.yaml `choices`): "black", the board in a black
+  # case built on the JC-ESP32P4-M3 module (JC1060P470C_I_W_Y), or "yellow", the yellow board with the bare chips and no
+  # case (JC1060P470C_I_W). On the yellow one the GT911 reports its corners half a turn round: a tap on the top left
+  # lands on the bottom right, on every rotation (GitHub #289, a board of May 2025). Its audio has the pins of the
+  # 10.1-inch Guition, from Guition's schematics, not yet tried on it.
+  BOARD_VARIANT: "black"
+  TOUCH_MIRROR_X: '${ "true" if BOARD_VARIANT == "yellow" else "false" }'
+  TOUCH_MIRROR_Y: '${ "true" if BOARD_VARIANT == "yellow" else "false" }'
+  # The audio (hardware/guition-p4-audio.yaml): the microphone's data and the amplifier's enable.
+  AUDIO_DIN_PIN: '${ "GPIO11" if BOARD_VARIANT == "yellow" else "GPIO48" }'
+  AUDIO_AMPLIFIER_PIN: '${ "GPIO20" if BOARD_VARIANT == "yellow" else "GPIO11" }'
+
+# ============================================================
+# No need to edit below this line.
+# ============================================================
+
+esphome:
+  # This board asks for more ESPHome than the packages' own min_version (packages/core.yaml): its audio (the
+  # speaker_source media player, the resamplers) is built and tried on 2026.9.0, as on the other boards with a speaker.
+  # A board file's min_version wins over the core's.
+  # 2026.9.1 and not 2026.9.0, as on every ESP32-P4 board: ESPHome's mipi_dsi before it stops a chip of revision 3
+  # while the display starts, and a board of any P4 model may carry that silicon (docs/CHIP_REVISIONS.md).
+  min_version: 2026.9.1
+
+# The panel as ESPHome's own `model: JC1060P470` describes it (the JD9165's timings and init table), written out in full
+# for the two things that model cannot say: the panel's hardware reset and a wait after it. With the model alone the
+# panel gets a software reset and, straight after it, the init table. A JC1060P470 that got that after a cold start
+# stopped taking commands, and the firmware waited for it until the watchdog restarted the chip, again on every boot
+# (GitHub issue #28). This is what the V2 does, on the same board: LCD_RST is GPIO0 on the schematic, and the JD9165
+# takes the table only 120 ms after a reset. ESPHome adds the pixel format, the orientation and the display-on
+# commands itself.
+display:
+  - platform: mipi_dsi
+    id: my_display
+    model: CUSTOM
+    update_interval: never
+    auto_clear_enabled: false
+    reset_pin: GPIO0
+    color_order: RGB
+    dimensions: {width: 1024, height: 600}
+    lanes: 2
+    lane_bit_rate: 750Mbps
+    pclk_frequency: 54MHz
+    hsync_pulse_width: 40
+    hsync_back_porch: 160
+    hsync_front_porch: 160
+    vsync_pulse_width: 10
+    vsync_back_porch: 23
+    vsync_front_porch: 12
+    init_sequence:
+      # ESPHome waits 120 ms after a reset before its own sleep-out, not before the table.
+      - delay 120ms
+      - [0x30, 0x00]
+      - [0xF7, 0x49, 0x61, 0x02, 0x00]
+      - [0x30, 0x01]
+      - [0x04, 0x0C]
+      - [0x05, 0x00]
+      - [0x06, 0x00]
+      - [0x0B, 0x11]
+      - [0x17, 0x00]
+      - [0x20, 0x04]
+      - [0x1F, 0x05]
+      - [0x23, 0x00]
+      - [0x25, 0x19]
+      - [0x28, 0x18]
+      - [0x29, 0x04]
+      - [0x2A, 0x01]
+      - [0x2B, 0x04]
+      - [0x2C, 0x01]
+      - [0x30, 0x02]
+      - [0x01, 0x22]
+      - [0x03, 0x12]
+      - [0x04, 0x00]
+      - [0x05, 0x64]
+      - [0x0A, 0x08]
+      - [0x0B, 0x0A, 0x1A, 0x0B, 0x0D, 0x0D, 0x11, 0x10, 0x06, 0x08, 0x1F, 0x1D]
+      - [0x0C, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D]
+      - [0x0D, 0x16, 0x1B, 0x0B, 0x0D, 0x0D, 0x11, 0x10, 0x07, 0x09, 0x1E, 0x1C]
+      - [0x0E, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D]
+      - [0x0F, 0x16, 0x1B, 0x0D, 0x0B, 0x0D, 0x11, 0x10, 0x1C, 0x1E, 0x09, 0x07]
+      - [0x10, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D]
+      - [0x11, 0x0A, 0x1A, 0x0D, 0x0B, 0x0D, 0x11, 0x10, 0x1D, 0x1F, 0x08, 0x06]
+      - [0x12, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D]
+      - [0x14, 0x00, 0x00, 0x11, 0x11]
+      - [0x18, 0x99]
+      - [0x30, 0x06]
+      - [0x12, 0x36, 0x2C, 0x2E, 0x3C, 0x38, 0x35, 0x35, 0x32, 0x2E, 0x1D, 0x2B, 0x21, 0x16, 0x29]
+      - [0x13, 0x36, 0x2C, 0x2E, 0x3C, 0x38, 0x35, 0x35, 0x32, 0x2E, 0x1D, 0x2B, 0x21, 0x16, 0x29]
+      - [0x30, 0x0A]
+      - [0x02, 0x4F]
+      - [0x0B, 0x40]
+      - [0x12, 0x3E]
+      - [0x13, 0x78]
+      - [0x30, 0x0D]
+      - [0x0D, 0x04]
+      - [0x10, 0x0C]
+      - [0x11, 0x0C]
+      - [0x12, 0x0C]
+      - [0x13, 0x0C]
+      - [0x30, 0x00]

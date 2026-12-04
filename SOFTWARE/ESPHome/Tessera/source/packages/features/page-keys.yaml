@@ -1,0 +1,79 @@
+# ESP Screens - a board's own keys for its pages: one for the page before, one for the next and a third for the
+# standby, for a board that has three keys the chip can read (the reTerminal Sticky's, on its side). The third key
+# keeps its names from when it was the home key (HOME_KEY_PIN, HOME_KEY_HOLD, Key home in Home Assistant).
+#
+# The two page keys turn one page, as a swipe from the edge does. The third key, the one that stands apart, is the
+# screen's standby: pressed, it sends a screen that is awake to standby, where it rests on its page or shows its
+# screensaver if one is set, and wakes one that is in standby (screen_standby.h, key). Held for most of a second, it
+# brings the first page with everything closed. A screen in standby under a screensaver or in the dark is woken by
+# either page key too, and that press does nothing more; a paper page at rest is simply used (screen_standby.h,
+# act). The keys work while the touch panel is off to save power.
+#
+# The board file names the pins, each low while pressed, with a pull-up:
+#
+#   substitutions:
+#     PAGE_KEY_PREVIOUS_PIN: GPIO5
+#     PAGE_KEY_NEXT_PIN: GPIO6
+#     HOME_KEY_PIN: GPIO4
+#
+# Each key is an entity in Home Assistant too, for an automation of its own.
+substitutions:
+  # How long the third key is held before it means the first page.
+  HOME_KEY_HOLD: "700ms"
+
+binary_sensor:
+  - platform: gpio
+    id: board_key_previous
+    name: "Key previous"
+    pin:
+      number: ${PAGE_KEY_PREVIOUS_PIN}
+      inverted: true
+      mode: {input: true, pullup: true}
+    filters:
+      - delayed_on_off: 20ms
+    on_press:
+      - lambda: |-
+          glass_moment::key(millis());
+          touch_feedback::press();
+          if (screen_standby::the().act(millis())) runtime_tiles::touch_input::step_page(-1);
+  - platform: gpio
+    id: board_key_next
+    name: "Key next"
+    pin:
+      number: ${PAGE_KEY_NEXT_PIN}
+      inverted: true
+      mode: {input: true, pullup: true}
+    filters:
+      - delayed_on_off: 20ms
+    on_press:
+      - lambda: |-
+          glass_moment::key(millis());
+          touch_feedback::press();
+          if (screen_standby::the().act(millis())) runtime_tiles::touch_input::step_page(1);
+  - platform: gpio
+    id: board_key_home
+    name: "Key home"
+    pin:
+      number: ${HOME_KEY_PIN}
+      inverted: true
+      mode: {input: true, pullup: true}
+    filters:
+      - delayed_on_off: 20ms
+    on_multi_click:
+      # Pressed and let go: into standby, or out of it.
+      - timing:
+          - ON for at most ${HOME_KEY_HOLD}
+          - OFF for at least 20ms
+        then:
+          - lambda: |-
+              glass_moment::key(millis());
+              touch_feedback::press();
+              screen_standby::the().key(millis());
+      # Held: the first page, with everything closed. From standby the hold wakes the screen and no more.
+      - timing:
+          - ON for at least ${HOME_KEY_HOLD}
+        then:
+          - lambda: |-
+              glass_moment::key(millis());
+              touch_feedback::press();
+              if (screen_standby::the().act(millis())) id(go_home).execute();

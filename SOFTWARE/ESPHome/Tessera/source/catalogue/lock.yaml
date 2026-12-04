@@ -1,0 +1,13 @@
+# Lock. Home Assistant: homeassistant/components/lock.
+# Home Assistant's own facts for it (flags, actions) come from its source: catalogue/_ha.json (tools/read_ha_source.py).
+# docs/CATALOGUE.md says what every key means.
+domain: lock
+memory: {bytes: 160, extras: true}
+# Beside every tile's attributes (catalogue/_tile.yaml): whether Home Assistant only assumes its state, for its keys as
+# Home Assistant's dialog has them (firmware 0.5.0+).
+attributes: [assumed_state]
+firmware: 0.5.0   # the first firmware that draws this type
+displays:
+  standard: {}
+  watch: {}
+guards: [confirm, lock_only]

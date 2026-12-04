@@ -1,0 +1,17 @@
+# Sensor. Home Assistant: homeassistant/components/sensor.
+# Home Assistant's own facts for it (flags, actions) come from its source: catalogue/_ha.json (tools/read_ha_source.py).
+# docs/CATALOGUE.md says what every key means.
+domain: sensor
+memory: {bytes: 192, extras: false}
+# The library shows it with its history as a curve from two cells up (docs/CATALOGUE.md, "The library's tiles").
+showcase: graph
+displays:
+  standard: {}
+  watch: {}
+  # A line of its history, for a sensor whose history is numbers (history_card.kind): a status sensor has none.
+  graph:
+    needs: {history: line}
+  # Where the value stands in its range (firmware 0.56.0, docs/METER.md): a ring, a tape or a bar of cells. Numbers only.
+  meter:
+    needs: {history: line}
+    screen: {firmware: 0.56.0}

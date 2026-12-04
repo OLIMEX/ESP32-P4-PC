@@ -1,0 +1,5 @@
+--flash-mode dio --flash-freq 40m --flash-size 16MB
+0x2000 bootloader.bin
+0x10000 olimex-p4-pc.bin
+0x8000 partition-table.bin
+0x9000 ota_data_initial.bin

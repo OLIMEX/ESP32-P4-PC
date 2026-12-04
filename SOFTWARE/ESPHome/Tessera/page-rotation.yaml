@@ -1,0 +1,9 @@
+alias: Rotate Olimex Tessera pages
+triggers:
+  - trigger: time_pattern
+    seconds: "/15"
+actions:
+  - action: esphome.olimex_p4_pc_show_page
+    data:
+      page: "{{ (((as_timestamp(now()) | int) // 15) % 2 + 1) | string }}"
+mode: single
