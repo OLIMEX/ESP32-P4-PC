@@ -36,9 +36,18 @@ index be2fee2..c1ea291 100644
 +include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 +project(quake)
 diff --git a/README.md b/README.md
-index 5ca7893..63ec585 100644
+index 5ca7893..6c9806b 100644
 --- a/README.md
 +++ b/README.md
+@@ -2,7 +2,7 @@ This is a version of the Quake 1 engine that runs on the
+ [Olimex ESP32-P4-PC](https://www.olimex.com/Products/IoT/ESP32-P4/ESP32-P4-PC/open-source-hardware),
+ with video output over HDMI. It manages 2x the pixels at 2x the framerate than the original repo.
+ 
+-* Native 640x480 without upscaling, ~53fps
++* Default HDMI mode is native 640x480 at 60 Hz (4:3), ~52 fps
+ * Native 800x600 without upscaling, ~38fps
+ * Native 1280x720 without upscaling, ~10fps
+ 
 @@ -19,7 +19,7 @@ Features
   * Audio support through the 3.5mm headphone jack. Both digital sound, as well as music if a
     .cue/.bin image of the original CDROM is provided.
@@ -48,9 +57,12 @@ index 5ca7893..63ec585 100644
  
   * Network multiplayer support over the Ethernet port
  
-@@ -31,10 +31,7 @@ Hardware required
+@@ -29,12 +29,9 @@ Hardware required
  
-  * An HDMI monitor or TV that accepts 640x480, 800x600x 1280x720 at 60Hz, and an HDMI cable.
+  * An Olimex ESP32-P4-PC. Tested on hardware revision C with an ESP32-P4 chip revision v1.0.
+ 
+- * An HDMI monitor or TV that accepts 640x480, 800x600x 1280x720 at 60Hz, and an HDMI cable.
++ * An HDMI monitor or TV that accepts the default 640x480 at 60 Hz, and an HDMI cable.
  
 - * A **full-speed** USB keyboard (and optionally mouse), plugged into any of the four USB-A
 -   ports. Gaming keyboards and mice are usually full-speed; most basic office keyboards and
@@ -5848,96 +5860,41 @@ index 85b8a9b..fbec632 100644
 +    }
 +}
 diff --git a/sdkconfig.defaults b/sdkconfig.defaults
-index 6c03423..4d7e90b 100644
+index 6c03423..10c5645 100644
 --- a/sdkconfig.defaults
 +++ b/sdkconfig.defaults
-@@ -1,47 +1,39 @@
--CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
--CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
--CONFIG_PARTITION_TABLE_CUSTOM=y
--CONFIG_COMPILER_OPTIMIZATION_PERF=y
--# CONFIG_ETH_USE_SPI_ETHERNET is not set
--CONFIG_SPIRAM=y
--CONFIG_SPIRAM_SPEED_200M=y
--CONFIG_SPIRAM_XIP_FROM_PSRAM=y
--# CONFIG_SPIRAM_MEMTEST is not set
--CONFIG_SPIRAM_ALLOW_BSS_SEG_EXTERNAL_MEMORY=y
--CONFIG_SPIRAM_ALLOW_NOINIT_SEG_EXTERNAL_MEMORY=y
--CONFIG_CACHE_L2_CACHE_256KB=y
--CONFIG_CACHE_L2_CACHE_LINE_128B=y
--CONFIG_ESP_SYSTEM_PANIC_GDBSTUB=y
--# ESP32-P4-PC: the USB-C port is the chip's USB Serial/JTAG (no UART bridge)
--CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
--# CONFIG_ESP_TASK_WDT_EN is not set
--CONFIG_ESP_PANIC_HANDLER_IRAM=y
--CONFIG_FATFS_LFN_STACK=y
--CONFIG_LWIP_IP4_REASSEMBLY=y
--CONFIG_LWIP_IP6_REASSEMBLY=y
--CONFIG_LWIP_IP_REASS_MAX_PBUFS=30
+@@ -20,28 +20,18 @@ CONFIG_FATFS_LFN_STACK=y
+ CONFIG_LWIP_IP4_REASSEMBLY=y
+ CONFIG_LWIP_IP6_REASSEMBLY=y
+ CONFIG_LWIP_IP_REASS_MAX_PBUFS=30
 -CONFIG_USB_HOST_HUBS_SUPPORTED=y
 -CONFIG_USB_HOST_EXT_PORT_SUPPORT_LS=y
 -# ESP32-P4-PC USB-A ports sit behind an onboard FE1.1s hub; allow a further hub
 -CONFIG_USB_HOST_HUB_MULTI_LEVEL=y
--# CONFIG_BSP_ERROR_CHECK is not set
--CONFIG_BSP_LCD_DPI_BUFFER_NUMS=2
--CONFIG_IDF_EXPERIMENTAL_FEATURES=y
--
--# ESP32-P4-PC display: HDMI via the onboard LT8912B DSI-to-HDMI bridge, which needs RGB888.
+ # CONFIG_BSP_ERROR_CHECK is not set
+ CONFIG_BSP_LCD_DPI_BUFFER_NUMS=2
+ CONFIG_IDF_EXPERIMENTAL_FEATURES=y
+ 
+ # ESP32-P4-PC display: HDMI via the onboard LT8912B DSI-to-HDMI bridge, which needs RGB888.
 -# 800x600@60: Quake renders 800x600 natively, drawn for a 16:9 screen (the monitor stretches
 -# the signal; QUAKEGENERIC_DISPLAY_ASPECT), ~38 fps. Other modes (PERF_LOG.md): 640x480 native
 -# (~52 fps, 4:3), 1280x720 (512x288 upscaled 2.5x, ~32 fps; CONFIG_QUAKE_NATIVE_1280x720 renders
 -# it natively at ~10 fps).
--CONFIG_BSP_I2C_NUM=1
--CONFIG_BSP_I2C_FAST_MODE=y
--CONFIG_BSP_LCD_TYPE_HDMI=y
++# Default: native 640x480@60 (4:3), about 52 fps in the attract demo.
++# Other modes are available under the BSP HDMI settings in menuconfig.
+ CONFIG_BSP_I2C_NUM=1
+ CONFIG_BSP_I2C_FAST_MODE=y
+ CONFIG_BSP_LCD_TYPE_HDMI=y
 -CONFIG_BSP_LCD_HDMI_800x600_60HZ=y
--CONFIG_BSP_LCD_COLOR_FORMAT_RGB888=y
--
--# ESP32-P4 chip revision v1.0 on this board; IDF v5.5 defaults to rev >= v3.0
--CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y
++CONFIG_BSP_LCD_HDMI_640x480_60HZ=y
+ CONFIG_BSP_LCD_COLOR_FORMAT_RGB888=y
+ 
+ # ESP32-P4 chip revision v1.0 on this board; IDF v5.5 defaults to rev >= v3.0
+ CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y
 -
 -# USB host DMA buffers (descriptor lists, transfer buffers) in PSRAM: internal DMA-capable RAM
 -# is nearly exhausted, and HID enumeration failed with ESP_ERR_NO_MEM when it ran out
 -CONFIG_USB_HOST_DWC_DMA_CAP_MEMORY_IN_PSRAM=y
-+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
-+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
-+CONFIG_PARTITION_TABLE_CUSTOM=y
-+CONFIG_COMPILER_OPTIMIZATION_PERF=y
-+# CONFIG_ETH_USE_SPI_ETHERNET is not set
-+CONFIG_SPIRAM=y
-+CONFIG_SPIRAM_SPEED_200M=y
-+CONFIG_SPIRAM_XIP_FROM_PSRAM=y
-+# CONFIG_SPIRAM_MEMTEST is not set
-+CONFIG_SPIRAM_ALLOW_BSS_SEG_EXTERNAL_MEMORY=y
-+CONFIG_SPIRAM_ALLOW_NOINIT_SEG_EXTERNAL_MEMORY=y
-+CONFIG_CACHE_L2_CACHE_256KB=y
-+CONFIG_CACHE_L2_CACHE_LINE_128B=y
-+CONFIG_ESP_SYSTEM_PANIC_GDBSTUB=y
-+# ESP32-P4-PC: the USB-C port is the chip's USB Serial/JTAG (no UART bridge)
-+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
-+# CONFIG_ESP_TASK_WDT_EN is not set
-+CONFIG_ESP_PANIC_HANDLER_IRAM=y
-+CONFIG_FATFS_LFN_STACK=y
-+CONFIG_LWIP_IP4_REASSEMBLY=y
-+CONFIG_LWIP_IP6_REASSEMBLY=y
-+CONFIG_LWIP_IP_REASS_MAX_PBUFS=30
-+# CONFIG_BSP_ERROR_CHECK is not set
-+CONFIG_BSP_LCD_DPI_BUFFER_NUMS=2
-+CONFIG_IDF_EXPERIMENTAL_FEATURES=y
-+
-+# ESP32-P4-PC display: HDMI via the onboard LT8912B DSI-to-HDMI bridge, which needs RGB888.
-+# 800x600@60: Quake renders 800x600 natively, drawn for a 16:9 screen (the monitor stretches
-+# the signal; QUAKEGENERIC_DISPLAY_ASPECT), ~38 fps. Other modes (PERF_LOG.md): 640x480 native
-+# (~52 fps, 4:3), 1280x720 (512x288 upscaled 2.5x, ~32 fps; CONFIG_QUAKE_NATIVE_1280x720 renders
-+# it natively at ~10 fps).
-+CONFIG_BSP_I2C_NUM=1
-+CONFIG_BSP_I2C_FAST_MODE=y
-+CONFIG_BSP_LCD_TYPE_HDMI=y
-+CONFIG_BSP_LCD_HDMI_800x600_60HZ=y
-+CONFIG_BSP_LCD_COLOR_FORMAT_RGB888=y
-+
-+# ESP32-P4 chip revision v1.0 on this board; IDF v5.5 defaults to rev >= v3.0
-+CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y
 diff --git a/main/font_8x16.c b/main/font_8x16.c
 new file mode 100644
 index 0000000..1c60ade

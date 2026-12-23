@@ -10,6 +10,7 @@ This guide builds on Luke's ESP32-P4-PC Quake port. The Olimex patch applies to 
 | Public-domain Unscii 2.0 font | The original 8×16 bitmap had no clear source-font license. Unscii has explicit redistribution terms and supplies the same-size glyphs for Quake's DOS-style quit screen. |
 | WASD, Always Run, mouse look, and 75% mouse speed | The game starts with the requested keyboard-and-mouse controls. W and S move forward and back, and A and D strafe. The firmware reapplies these settings after loading the saved configuration at startup. |
 | Single-player restart fix | The New Game confirmation waited on an empty keyboard polling function. It now polls the existing input handler and yields while waiting for Y, N, or Esc. |
+| Native 640×480 @ 60 Hz by default | This mode reached 51.74 FPS on the board compared with 37.35 FPS at native 800×600. HDMI carries the native 640×480 image. |
 | Removed unused BSP camera support | Quake uses the HDMI display path. Removing the camera helper dropped esp_video and the hardware-restricted prebuilt esp_ipa library from the firmware. |
 
 [BMDS TinyUSB notes](https://github.com/jthwho/bmds/tree/ef05be9fc8bd8bbd9762befd7dd07bf0aa7bbed4/thirdparty/tinyusb) · [Unscii and its license](https://viznut.fi/unscii/)
@@ -42,7 +43,7 @@ Format a microSD card as FAT32. Download the original Quake 1.06 shareware archi
 
 ## Hardware check
 
-On an ESP32-P4-PC with v1.3 silicon, we verified HDMI at 800×600 @ 60 Hz, headphone audio, and low-speed USB keyboard and mouse. The final build started single-player three times in one boot. To see the new font, confirm **Quit** and look at the final screen, then reset to play again.
+On an ESP32-P4-PC with v1.3 silicon, the 10-second attract demo averaged **51.74 FPS** at native **640×480 @ 60 Hz**, versus **37.35 FPS** at native 800×600. Serial confirmed HDMI and headphone codec startup, low-speed keyboard and mouse enumeration, and zero frame-scaling time. The single-player restart fix was verified with three starts in one boot. To see the new font, confirm **Quit** and look at the final screen, then reset to play again.
 
 ## Package contents
 
