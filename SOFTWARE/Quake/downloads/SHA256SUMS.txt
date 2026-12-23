@@ -1,0 +1,1 @@
+cc5b9f088fcab2b183db58c04278782525d1e0731866fc982bb52bffbfdbc9d9  ESP32-P4-PC-Quake-setup.zip
