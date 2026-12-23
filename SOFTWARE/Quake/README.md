@@ -8,7 +8,7 @@ This guide builds on Luke's ESP32-P4-PC Quake port. The Olimex patch applies to 
 | --- | --- |
 | TinyUSB host from BMDS | Ordinary low-speed keyboards and mice failed to enumerate with the upstream USB host setup. BMDS's patched TinyUSB driver uses the onboard high-speed hub's transaction translator to handle low- and full-speed devices. |
 | Public-domain Unscii 2.0 font | The original 8×16 bitmap had no clear source-font license. Unscii has explicit redistribution terms and supplies the same-size glyphs for Quake's DOS-style quit screen. |
-| WASD, Always Run, mouse look, and 75% mouse speed | The game starts with the requested keyboard-and-mouse controls. W and S move forward and back, and A and D strafe. The firmware reapplies these settings after loading the saved configuration at startup. |
+| WASD, Always Run, mouse look, and 75% mouse speed | The game starts with the requested keyboard-and-mouse controls. W and S move forward and back, and A and D strafe. Space and Mouse 2 jump. Q and `/` cycle to the next weapon. The firmware reapplies these settings after loading the saved configuration at startup. |
 | Single-player restart fix | The New Game confirmation waited on an empty keyboard polling function. It now polls the existing input handler and yields while waiting for Y, N, or Esc. |
 | Native 640×480 @ 60 Hz by default | This mode reached 51.74 FPS on the board compared with 37.35 FPS at native 800×600. HDMI carries the native 640×480 image. |
 | Removed unused BSP camera support | Quake uses the HDMI display path. Removing the camera helper dropped esp_video and the hardware-restricted prebuilt esp_ipa library from the firmware. |
